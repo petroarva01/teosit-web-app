@@ -1,4 +1,5 @@
 import type * as React from "react"
+import { ViewTransition } from "react"
 import Image from "next/image"
 
 import { Badge } from "@/components/ui/badge"
@@ -14,6 +15,11 @@ function projectHref(project: Project): Href {
   return project.hasCaseStudy
     ? { pathname: "/work/[slug]", params: { slug: project.slug } }
     : "/work"
+}
+
+/** Shared between the Work card image and the case study hero. */
+function projectTransitionName(slug: Project["slug"]) {
+  return `project-${slug}`
 }
 
 /** Exposes a project's tint as CSS variables for the classes below. */
@@ -81,8 +87,14 @@ function FloatingProjectCard({
   className?: string
 }) {
   return (
-    <Link href={projectHref(project)} className={cn("block", className)}>
+    <Link
+      href={projectHref(project)}
+      data-cursor="view"
+      data-tilt
+      className={cn("block rounded-3xl", className)}
+    >
       <Card
+        data-spotlight
         className="gap-3.5 rounded-3xl border-0 bg-(--project-bg) p-[18px] text-(--project-text) ring-0"
         style={projectColors(project)}
       >
@@ -119,8 +131,14 @@ function ProjectCard({
   if (!home) return null
 
   return (
-    <Link href={projectHref(project)} className="group block h-full">
+    <Link
+      href={projectHref(project)}
+      data-cursor="view"
+      data-tilt
+      className="group block h-full rounded-[28px]"
+    >
       <Card
+        data-spotlight
         className="h-full gap-6 rounded-[28px] border-0 bg-(--project-bg) p-8 text-(--project-text) ring-0 transition-[translate,box-shadow] duration-350 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:-translate-y-1.5 group-hover:shadow-[0_28px_50px_-28px_rgba(27,25,54,0.4)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
         style={projectColors(project)}
       >
@@ -166,14 +184,23 @@ function WorkProjectCard({
       className="grid items-stretch gap-10 rounded-[32px] border-0 bg-(--project-bg) p-[clamp(24px,3vw,40px)] text-(--project-text) ring-0 lg:grid-cols-2"
       style={projectColors(project)}
     >
-      <ProjectImage
-        project={project}
-        locale={locale}
-        position="top"
-        priority={priority}
-        sizes="(min-width: 1240px) 560px, (min-width: 1024px) 45vw, 100vw"
-        className="aspect-16/10 self-center rounded-[20px]"
-      />
+      {/* Morphs into the case study's hero image on navigation */}
+      <ViewTransition
+        name={
+          project.hasCaseStudy ? projectTransitionName(project.slug) : undefined
+        }
+        share="morph"
+        default="none"
+      >
+        <ProjectImage
+          project={project}
+          locale={locale}
+          position="top"
+          priority={priority}
+          sizes="(min-width: 1240px) 560px, (min-width: 1024px) 45vw, 100vw"
+          className="aspect-16/10 self-center rounded-[20px]"
+        />
+      </ViewTransition>
       <div className="flex flex-col justify-center gap-[18px]">
         <span className="font-mono text-[13px] text-(--project-label)">
           {project.meta[locale]}
@@ -219,6 +246,7 @@ function WorkProjectCard({
 }
 
 export {
+  projectTransitionName,
   projectColors,
   projectHref,
   FloatingProjectCard,

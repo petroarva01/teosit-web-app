@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -144,6 +145,316 @@
   }
   p {
     @apply text-pretty;
+  }
+}
+
+/* ───────────────────────── Light motif ("Teos") ─────────────────────────
+   Logo gradient: blue #60A5FA → violet #A855F7 → pink #F0ABFC */
+
+:root {
+  --light-blue: 96 165 250;
+  --light-violet: 168 85 247;
+  --light-pink: 240 171 252;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Blurred as a group, after each beam's clip-path, so the edges stay soft */
+.god-rays {
+  filter: blur(14px);
+}
+
+/* One beam of light falling from the top; rotated and sized inline */
+.god-ray {
+  position: absolute;
+  top: -10%;
+  height: 130%;
+  transform-origin: 50% 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(var(--ray-color) / calc(var(--ray-alpha, 0.24) * 1.6)),
+    rgb(var(--ray-color) / 0.06) 55%,
+    transparent 85%
+  );
+  clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+  animation: ray-breathe var(--ray-duration, 9s) ease-in-out
+    var(--ray-delay, 0s) infinite alternate;
+}
+
+@keyframes ray-breathe {
+  from {
+    opacity: 0.45;
+    transform: rotate(var(--ray-angle)) scaleX(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(calc(var(--ray-angle) + 2deg)) scaleX(1.1);
+  }
+}
+
+@keyframes halo-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+.halo {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--light-pink) / 0.55),
+    rgb(var(--light-violet) / 0.28) 45%,
+    rgb(var(--light-blue) / 0.12) 70%,
+    transparent
+  );
+  filter: blur(30px);
+  animation: halo-pulse 7s ease-in-out infinite;
+}
+
+/* The hero triangle draws itself once, then keeps spinning */
+@keyframes stroke-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.stroke-draw {
+  stroke-dasharray: 1;
+  animation: stroke-draw 2.4s var(--ease-out-soft) 0.3s both;
+}
+
+/* Cursor-following glow inside a card: --mx/--my are set by PointerEffects */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--spotlight-color, var(--light-violet)) / 0.16),
+    transparent 60%
+  );
+  transition: opacity 0.4s ease;
+}
+
+[data-spotlight][data-pointer]::after {
+  opacity: 1;
+}
+
+/* 3D tilt toward the cursor: --rx/--ry are set by PointerEffects */
+[data-tilt] {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease-out-soft);
+  will-change: transform;
+}
+
+[data-tilt][data-pointer] {
+  transition-duration: 0.12s;
+}
+
+/* ───────────────────────── Split text (word reveal) ───────────────────── */
+
+.split-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  /* Room for descenders (g, j, y) and Serbian diacritics */
+  padding-block: 0.08em 0.12em;
+  margin-block: -0.08em -0.12em;
+}
+
+.split-word {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform 1s var(--ease-out-soft)
+    calc(var(--d, 0ms) + var(--i, 0) * 45ms);
+}
+
+[data-shown] .split-word {
+  transform: none;
+}
+
+/* Above-the-fold headings animate in pure CSS, before React hydrates */
+[data-split="mount"] .split-word {
+  transform: none;
+  transition: none;
+  animation: word-rise 1s var(--ease-out-soft)
+    calc(var(--d, 0ms) + var(--i, 0) * 45ms) both;
+}
+
+/* Starts at 1% visible, not 0, for the same LCP reason as `rise` above */
+@keyframes word-rise {
+  from {
+    transform: translateY(99%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+/* ───────────────────────── Outline marquee ───────────────────────────── */
+
+/* The fill (page color) is painted over the inner half of a 3px stroke: a
+   clean 1.5px outline that hides the variable font's overlapping contours */
+.text-outline {
+  color: var(--background);
+  -webkit-text-stroke: 3px var(--foreground);
+  paint-order: stroke fill;
+}
+
+/* ───────────────────────── Intro (first visit per session) ───────────── */
+
+.intro {
+  display: none;
+}
+
+html[data-intro] .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--foreground);
+  pointer-events: none;
+  animation: intro-lift 0.9s cubic-bezier(0.7, 0, 0.2, 1) 1.5s both;
+}
+
+.intro-logo path {
+  fill: none;
+  stroke: url(#intro-gradient);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  animation: stroke-draw 1s var(--ease-out-soft) both;
+}
+
+.intro-logo path:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.intro-logo path:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.intro-burst {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  background: radial-gradient(
+    closest-side,
+    rgb(255 255 255 / 0.9),
+    rgb(var(--light-pink) / 0.6) 25%,
+    rgb(var(--light-violet) / 0.35) 50%,
+    transparent
+  );
+  animation: intro-burst 1.2s ease-out 0.9s both;
+}
+
+@keyframes intro-burst {
+  from {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes intro-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+/* ───────────────────────── Page transitions ──────────────────────────── */
+
+::view-transition-old(.page) {
+  animation: page-out 0.22s ease-in both;
+}
+
+::view-transition-new(.page) {
+  animation: page-in 0.5s var(--ease-out-soft) 0.12s both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+    filter: blur(4px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-out-soft);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(3px);
+  }
+}
+
+/* ───────────────────────── Reduced motion ────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .god-ray,
+  .halo,
+  .stroke-draw,
+  .split-word,
+  [data-split="mount"] .split-word {
+    animation: none !important;
+    transition: none !important;
+  }
+  .split-word {
+    transform: none !important;
+  }
+  .stroke-draw {
+    stroke-dasharray: none;
+  }
+  [data-tilt] {
+    transform: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

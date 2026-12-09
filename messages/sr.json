@@ -95,7 +95,8 @@
     "work": {
       "eyebrow": "02 — Izdvojeni projekti",
       "title": "Objavljeno, živo i u upotrebi.",
-      "link": "Svi projekti"
+      "link": "Svi projekti",
+      "index": "Svi projekti redom"
     },
     "process": {
       "eyebrow": "03 — Kako radimo",
@@ -140,7 +141,8 @@
       "title": "Imate ideju za aplikaciju ili proizvod?",
       "body": "Recite nam gde ste sada. Na besplatnom pozivu od 30 minuta iskreno ćemo vam reći koliko traje, koliko košta i koja tehnologija ima smisla.",
       "button": "Zakaži besplatan poziv"
-    }
+    },
+    "marquee": "Hajde da napravimo nešto dobro"
   },
   "Services": {
     "metaTitle": "Izrada mobilnih aplikacija, web sajtova i AI rešenja | TEOS IT",

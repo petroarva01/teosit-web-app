@@ -1,3 +1,4 @@
+import { ViewTransition } from "react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
@@ -7,8 +8,15 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import { CaseStudyScreens } from "@/components/site/case-study-screens"
 import { Header } from "@/components/site/header"
 import { breadcrumbs, JsonLd } from "@/components/site/json-ld"
-import { projectColors, projectHref } from "@/components/site/project-card"
+import { GodRays } from "@/components/site/light"
+import { LightMotes } from "@/components/site/light-motes"
+import {
+  projectColors,
+  projectHref,
+  projectTransitionName,
+} from "@/components/site/project-card"
 import { container } from "@/components/site/section"
+import { SplitText } from "@/components/site/split-text"
 import { Badge } from "@/components/ui/badge"
 import { caseStudies, getCaseStudy } from "@/data/case-studies"
 import { getProject, projects } from "@/data/projects"
@@ -76,7 +84,9 @@ export default async function CaseStudyPage({
           },
         ])}
       />
-      <div className="bg-foreground text-on-dark">
+      <div className="relative isolate overflow-hidden bg-foreground text-on-dark">
+        <GodRays variant="band" className="-z-1" />
+        <LightMotes palette="white" count={34} className="-z-1" />
         <Header tone="dark" />
         <section className={cn(container, "flex flex-col gap-7 pt-[72px]")}>
           <Link
@@ -88,39 +98,49 @@ export default async function CaseStudyPage({
           <span className="font-mono text-[13px] tracking-[0.04em] text-on-dark-accent uppercase">
             {study.eyebrow[locale]}
           </span>
-          <h1 className="max-w-[12em] text-[clamp(44px,6vw,84px)] leading-none font-bold tracking-[-0.035em]">
-            {study.title[locale]}
-          </h1>
+          <SplitText
+            as="h1"
+            text={study.title[locale]}
+            trigger="mount"
+            delay={80}
+            className="max-w-[12em] text-[clamp(44px,6vw,84px)] leading-none font-bold tracking-[-0.035em]"
+          />
           <p className="max-w-[40em] text-[19px] leading-[1.55] text-on-dark-muted">
             {study.lead[locale]}
           </p>
-          <div
-            className={cn(
-              "relative mt-8 h-[clamp(280px,40vw,560px)] overflow-hidden rounded-t-[28px] bg-dark-raised",
-              // A finished composition is shown whole from tablet up, cropped only on phones
-              study.hero.fit === "whole" &&
-                "md:aspect-(--hero-ratio) md:h-auto",
-              study.hero.fit === "always-whole" &&
-                "aspect-(--hero-ratio) h-auto"
-            )}
-            style={
-              {
-                "--hero-ratio": `${study.hero.src.width} / ${study.hero.src.height}`,
-              } as React.CSSProperties
-            }
+          <ViewTransition
+            name={projectTransitionName(study.slug)}
+            share="morph"
+            default="none"
           >
-            <Image
-              src={study.hero.src}
-              alt={study.hero.alt[locale]}
-              fill
-              loading="eager"
-              fetchPriority="high"
-              placeholder="blur"
-              sizes="(min-width: 1240px) 1176px, 100vw"
-              className="object-cover"
-              style={{ objectPosition: study.hero.position ?? "50% 0%" }}
-            />
-          </div>
+            <div
+              className={cn(
+                "relative mt-8 h-[clamp(280px,40vw,560px)] overflow-hidden rounded-t-[28px] bg-dark-raised",
+                // A finished composition is shown whole from tablet up, cropped only on phones
+                study.hero.fit === "whole" &&
+                  "md:aspect-(--hero-ratio) md:h-auto",
+                study.hero.fit === "always-whole" &&
+                  "aspect-(--hero-ratio) h-auto"
+              )}
+              style={
+                {
+                  "--hero-ratio": `${study.hero.src.width} / ${study.hero.src.height}`,
+                } as React.CSSProperties
+              }
+            >
+              <Image
+                src={study.hero.src}
+                alt={study.hero.alt[locale]}
+                fill
+                loading="eager"
+                fetchPriority="high"
+                placeholder="blur"
+                sizes="(min-width: 1240px) 1176px, 100vw"
+                className="object-cover"
+                style={{ objectPosition: study.hero.position ?? "50% 0%" }}
+              />
+            </div>
+          </ViewTransition>
         </section>
       </div>
 
