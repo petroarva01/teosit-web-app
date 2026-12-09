@@ -1,4 +1,8 @@
 import { Button } from "@/components/ui/button"
+import { GodRays } from "@/components/site/light"
+import { LightMotes } from "@/components/site/light-motes"
+import { Magnetic } from "@/components/site/magnetic"
+import { SplitText } from "@/components/site/split-text"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
@@ -61,15 +65,28 @@ function Eyebrow({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
-function SectionTitle({ className, ...props }: React.ComponentProps<"h2">) {
+const sectionTitleClass =
+  "text-[clamp(34px,4vw,52px)] leading-[1.05] font-bold tracking-[-0.03em]"
+
+/** Section H2; plain-text titles reveal word by word as they scroll in. */
+function SectionTitle({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"h2">) {
+  if (typeof children === "string") {
+    return (
+      <SplitText
+        as="h2"
+        text={children}
+        className={cn(sectionTitleClass, className)}
+      />
+    )
+  }
   return (
-    <h2
-      className={cn(
-        "text-[clamp(34px,4vw,52px)] leading-[1.05] font-bold tracking-[-0.03em]",
-        className
-      )}
-      {...props}
-    />
+    <h2 className={cn(sectionTitleClass, className)} {...props}>
+      {children}
+    </h2>
   )
 }
 
@@ -119,15 +136,17 @@ function PageIntro({
       )}
     >
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h1
+      <SplitText
+        as="h1"
+        text={title}
+        trigger="mount"
+        delay={80}
         className={cn(
           "text-[clamp(44px,6vw,80px)] leading-[1.02] font-bold tracking-[-0.035em]",
           titleClassName
         )}
-      >
-        {title}
-      </h1>
-      <p className="max-w-[40em] text-[19px] leading-[1.55] text-muted-foreground">
+      />
+      <p className="max-w-[40em] animate-rise text-[19px] leading-[1.55] text-muted-foreground [animation-delay:300ms] motion-reduce:animate-none">
         {lead}
       </p>
       {children}
@@ -155,26 +174,36 @@ function CtaBand({
       data-cta="cta_band"
       className={cn(container, "pt-[100px] pb-[120px]", className)}
     >
-      <div className="flex flex-wrap items-end justify-between gap-8 rounded-[32px] bg-primary p-[clamp(40px,6vw,80px)] text-primary-foreground">
-        <div className="flex max-w-[660px] flex-col gap-4">
-          <h2 className="max-w-[12em] text-[clamp(36px,4.6vw,60px)] leading-[1.02] font-bold tracking-[-0.035em]">
-            {title}
-          </h2>
+      <div
+        data-spotlight
+        style={{ "--spotlight-color": "255 255 255" } as React.CSSProperties}
+        className="relative flex flex-wrap items-end justify-between gap-8 overflow-hidden rounded-[32px] bg-primary p-[clamp(40px,6vw,80px)] text-primary-foreground"
+      >
+        <GodRays variant="band" />
+        <LightMotes palette="white" count={30} />
+        <div className="relative z-2 flex max-w-[660px] flex-col gap-4">
+          <SplitText
+            as="h2"
+            text={title}
+            className="max-w-[12em] text-[clamp(36px,4.6vw,60px)] leading-[1.02] font-bold tracking-[-0.035em]"
+          />
           {body && (
             <p className="text-lg leading-[1.55] text-on-primary-muted">
               {body}
             </p>
           )}
         </div>
-        <div className="flex flex-col items-start gap-3.5">
-          <Button
-            nativeButton={false}
-            variant="inverse"
-            size="pill-lg"
-            render={<Link href="/contact" />}
-          >
-            {button}
-          </Button>
+        <div className="relative z-2 flex flex-col items-start gap-3.5">
+          <Magnetic>
+            <Button
+              nativeButton={false}
+              variant="inverse"
+              size="pill-lg"
+              render={<Link href="/contact" />}
+            >
+              {button}
+            </Button>
+          </Magnetic>
           {aside}
         </div>
       </div>

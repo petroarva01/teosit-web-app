@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
+import { Magnetic } from "./magnetic"
 import { LocaleSwitcher } from "./locale-switcher"
 import { MainNav } from "./main-nav"
 import { MobileNav } from "./mobile-nav"
@@ -46,13 +47,15 @@ async function Header({ tone = "light" }: { tone?: HeaderTone }) {
         <MainNav tone={tone} className="hidden lg:flex" />
         <div className="hidden items-center gap-4 lg:flex">
           <LocaleSwitcher tone={tone} />
-          <Button
-            nativeButton={false}
-            size="pill"
-            render={<Link href="/contact" />}
-          >
-            {t("bookCall")}
-          </Button>
+          <Magnetic>
+            <Button
+              nativeButton={false}
+              size="pill"
+              render={<Link href="/contact" />}
+            >
+              {t("bookCall")}
+            </Button>
+          </Magnetic>
         </div>
         <MobileNav tone={tone} className="lg:hidden" />
       </div>

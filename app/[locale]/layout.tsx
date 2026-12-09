@@ -1,3 +1,4 @@
+import { ViewTransition } from "react"
 import type { Metadata } from "next"
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
@@ -9,7 +10,10 @@ import { Analytics, CookieBanner } from "@/components/site/consent"
 import { Footer } from "@/components/site/footer"
 import { JsonLd, siteGraph } from "@/components/site/json-ld"
 import { site } from "@/data/site"
+import { Intro, introScript } from "@/components/site/intro"
 import { MotionProvider } from "@/components/site/motion"
+import { PointerEffects } from "@/components/site/pointer-effects"
+import { SmoothScroll } from "@/components/site/smooth-scroll"
 import { routing } from "@/i18n/routing"
 import { consentScript } from "@/lib/consent-script"
 import { cn } from "@/lib/utils"
@@ -87,12 +91,17 @@ export default async function LocaleLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: consentScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body className="flex min-h-screen flex-col">
         <JsonLd data={siteGraph(locale, t("description"))} />
+        <Intro />
         <NextIntlClientProvider>
           <MotionProvider>
-            {children}
+            <SmoothScroll />
+            <PointerEffects />
+            {/* Page content cross-fades on navigation; the footer stays put */}
+            <ViewTransition default="page">{children}</ViewTransition>
             <Footer />
             <CookieBanner />
           </MotionProvider>

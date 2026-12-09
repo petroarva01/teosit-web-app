@@ -95,7 +95,8 @@
     "work": {
       "eyebrow": "02 — Selected work",
       "title": "Shipped, live and used.",
-      "link": "All case studies"
+      "link": "All case studies",
+      "index": "Full index"
     },
     "process": {
       "eyebrow": "03 — How we work",
@@ -140,7 +141,8 @@
       "title": "Have an app or product in mind?",
       "body": "Tell us where you are. In a free 30-minute call we’ll tell you honestly what it takes — time, cost and the best stack for it.",
       "button": "Book a free call"
-    }
+    },
+    "marquee": "Let’s build something good"
   },
   "Services": {
     "metaTitle": "Mobile App, Web & AI Development Services | TEOS IT",
