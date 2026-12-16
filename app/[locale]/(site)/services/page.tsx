@@ -3,22 +3,18 @@ import { notFound } from "next/navigation"
 import { hasLocale } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 
-import { JsonLd } from "@/components/site/json-ld"
+import { Faq } from "@/components/site/faq"
 import { Reveal, RevealItem } from "@/components/site/motion"
 import {
+  ArrowLink,
   container,
   CtaBand,
   PageIntro,
   SectionHeading,
-  SectionTitle,
 } from "@/components/site/section"
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion"
 import { Card } from "@/components/ui/card"
+import { sectionServices, serviceHref } from "@/data/service-slugs"
+import { servicesIn } from "@/data/services"
 import { routing } from "@/i18n/routing"
 import { ogImage, pageMetadata } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -62,23 +58,10 @@ export default async function ServicesPage({
   setRequestLocale(locale)
 
   const t = await getTranslations("Services")
+  const landingPages = servicesIn(locale)
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqKeys.map((key) => ({
-            "@type": "Question",
-            name: t(`faq.items.${key}.q`),
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: t(`faq.items.${key}.a`),
-            },
-          })),
-        }}
-      />
       <PageIntro
         eyebrow={t("eyebrow")}
         title={t("title")}
@@ -129,6 +112,19 @@ export default async function ServicesPage({
               <span className="font-mono text-[13px] text-muted-foreground">
                 {t(`items.${key}.stack`)}
               </span>
+              {landingPages
+                .filter(({ slug }) =>
+                  (sectionServices[key] as readonly string[]).includes(slug)
+                )
+                .map(({ slug, content }) => (
+                  <ArrowLink
+                    key={slug}
+                    href={serviceHref(slug)}
+                    className="self-start"
+                  >
+                    {content.name}
+                  </ArrowLink>
+                ))}
             </div>
           </article>
         ))}
@@ -176,31 +172,13 @@ export default async function ServicesPage({
         </div>
       </Reveal>
 
-      {/* FAQ */}
-      <section
-        className={cn(
-          container,
-          "grid gap-x-16 gap-y-8 pt-[100px] pb-10 lg:grid-cols-2"
-        )}
-      >
-        <SectionTitle>{t("faq.title")}</SectionTitle>
-        <Accordion>
-          {faqKeys.map((key) => (
-            <AccordionItem
-              key={key}
-              value={key}
-              className="border-t border-input last:border-b"
-            >
-              <AccordionTrigger className="rounded-none py-[22px] text-[19px] font-semibold hover:no-underline **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-foreground">
-                {t(`faq.items.${key}.q`)}
-              </AccordionTrigger>
-              <AccordionContent className="pb-[22px] text-base leading-[1.6] text-muted-foreground">
-                {t(`faq.items.${key}.a`)}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </section>
+      <Faq
+        title={t("faq.title")}
+        items={faqKeys.map((key) => ({
+          q: t(`faq.items.${key}.q`),
+          a: t(`faq.items.${key}.a`),
+        }))}
+      />
 
       <CtaBand title={t("cta.title")} button={t("cta.button")} />
     </>

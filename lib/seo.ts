@@ -20,6 +20,8 @@ export const ogImage = {
       : `/og-image/${locale}/work/${slug}.png`,
   post: (locale: Locale, slug: string) =>
     `/og-image/${locale}/blog/${slug}.png`,
+  service: (locale: Locale, slug: string) =>
+    `/og-image/${locale}/services/${slug}.png`,
 }
 
 const ogLocales: Record<Locale, string> = { en: "en_US", sr: "sr_RS" }
@@ -29,11 +31,17 @@ export function absoluteUrl(locale: Locale, href: Href) {
   return new URL(getPathname({ locale, href }), site.url).toString()
 }
 
-/** Every language version of a page, plus x-default for everyone else. */
-export function languageAlternates(href: Href) {
+/**
+ * Every language version of a page, plus x-default for everyone else. Pass
+ * `locales` for pages that are not written in every language.
+ */
+export function languageAlternates(
+  href: Href,
+  locales: readonly Locale[] = routing.locales
+) {
   return {
     ...Object.fromEntries(
-      routing.locales.map((locale) => [locale, absoluteUrl(locale, href)])
+      locales.map((locale) => [locale, absoluteUrl(locale, href)])
     ),
     "x-default": absoluteUrl(routing.defaultLocale, href),
   }
@@ -47,6 +55,7 @@ export function languageAlternates(href: Href) {
 export function pageMetadata({
   locale,
   href,
+  locales = routing.locales,
   title,
   description,
   image = ogImage.page(locale, "home"),
@@ -54,6 +63,8 @@ export function pageMetadata({
 }: {
   locale: Locale
   href: Href
+  /** Languages the page exists in; defaults to all of them */
+  locales?: readonly Locale[]
   title: string
   description: string
   /** Path to a 1200×630 share image; defaults to the home image */
@@ -65,7 +76,10 @@ export function pageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: url, languages: languageAlternates(href) },
+    alternates: {
+      canonical: url,
+      languages: languageAlternates(href, locales),
+    },
     openGraph: {
       type: "website",
       siteName: "TEOS IT",
@@ -73,7 +87,7 @@ export function pageMetadata({
       title,
       description,
       locale: ogLocales[locale],
-      alternateLocale: routing.locales
+      alternateLocale: locales
         .filter((l) => l !== locale)
         .map((l) => ogLocales[l]),
       images,

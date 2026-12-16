@@ -1,6 +1,7 @@
 import { sendGAEvent } from "@next/third-parties/google"
 
 import { site } from "@/data/site"
+import { routing } from "@/i18n/routing"
 
 /**
  * Events sent to GA4. Mark `generate_lead` and `book_call_click` as key
@@ -16,7 +17,7 @@ type EventMap = {
   book_call_click: { cta_location: string }
   /** Click on the office email address. */
   email_click: { cta_location: string }
-  /** Click on any link that leads to the contact page. */
+  /** Click on any link that leads to the contact page or form. */
   contact_cta_click: { cta_location: string }
   /** Click on a LinkedIn profile link. */
   social_click: { network: "linkedin"; cta_location: string }
@@ -31,6 +32,16 @@ export function track<E extends keyof EventMap>(event: E, params: EventMap[E]) {
 
   if (window.dataLayer) sendGAEvent("event", event, params)
 }
+
+/** The contact page in every language: /en/contact, /sr/kontakt, … */
+const contactPaths = new Set(
+  Object.entries(routing.pathnames["/contact"]).map(
+    ([locale, path]) => `/${locale}${path}`
+  )
+)
+
+const isContactPage = (path: string) =>
+  contactPaths.has(path.replace(/\/$/, ""))
 
 /** Where on the page a link sits: an explicit `data-cta`, else its region. */
 function locationOf(link: HTMLAnchorElement): string {
@@ -65,8 +76,8 @@ export function trackLinkClick(event: MouseEvent) {
     track("social_click", { network: "linkedin", cta_location })
   } else if (
     link.origin === location.origin &&
-    /\/contact\/?$/.test(link.pathname) &&
-    !/\/contact\/?$/.test(location.pathname)
+    (link.hash === "#contact" ||
+      (isContactPage(link.pathname) && !isContactPage(location.pathname)))
   ) {
     track("contact_cta_click", { cta_location })
   }

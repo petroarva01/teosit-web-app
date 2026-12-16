@@ -166,6 +166,60 @@ function ProjectResult({
   )
 }
 
+/** Small card on the service pages: picture, name and a sentence. */
+function ProjectCard({
+  project,
+  locale,
+  readCaseStudy,
+}: {
+  project: Project
+  locale: Locale
+  readCaseStudy: string
+}) {
+  const site = project.links[0]
+  const linkClass =
+    "text-base font-semibold text-highlight underline-offset-4 hover:underline"
+  return (
+    <article className="flex flex-col gap-4">
+      <div className="relative aspect-16/10 overflow-hidden rounded-3xl bg-[radial-gradient(120%_90%_at_50%_20%,#33246f,#130d2b)]">
+        <ObjectStill
+          name={project.slug}
+          alt={project.imageAlt[locale]}
+          sizes="(min-width: 1240px) 572px, (min-width: 768px) 50vw, 100vw"
+          className="p-[7%] lg:p-[7%]"
+        />
+      </div>
+      <span className="font-mono text-[13px] text-muted-foreground">
+        {project.meta[locale]}
+      </span>
+      <h3 className="text-[26px] leading-[1.12] font-semibold tracking-[-0.025em]">
+        {project.name}
+      </h3>
+      <p className="text-base leading-[1.6] text-muted-foreground">
+        {project.body[locale]}
+      </p>
+      {project.hasCaseStudy ? (
+        <Link href={projectHref(project)} className={linkClass}>
+          {readCaseStudy}
+          <span className="sr-only">: {project.name}</span>{" "}
+          <span aria-hidden="true">→</span>
+        </Link>
+      ) : (
+        site && (
+          <a
+            href={site.url[locale]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkClass}
+          >
+            {site.label} <span aria-hidden="true">↗</span>
+          </a>
+        )
+      )}
+    </article>
+  )
+}
+
 /** Large card on the Work page: image left, details right. */
 function WorkProjectCard({
   project,
@@ -250,6 +304,7 @@ export {
   projectTransitionName,
   projectColors,
   projectHref,
+  ProjectCard,
   ProjectResult,
   WorkProjectCard,
 }

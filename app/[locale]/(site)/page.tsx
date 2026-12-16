@@ -27,6 +27,7 @@ import { ServiceStack } from "@/components/site/service-stack"
 import { Button } from "@/components/ui/button"
 import { getCaseStudy } from "@/data/case-studies"
 import { featuredProjects, getProject } from "@/data/projects"
+import { sectionHref } from "@/data/service-slugs"
 import { site } from "@/data/site"
 import { stack } from "@/data/stack"
 import { Link } from "@/i18n/navigation"
@@ -243,6 +244,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             key,
             title: t(`services.items.${key}.title`),
             body: t(`services.items.${key}.body`),
+            href: sectionHref(key, locale),
           }))}
         />
       </section>

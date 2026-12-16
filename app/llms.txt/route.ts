@@ -3,6 +3,8 @@ import { getTranslations } from "next-intl/server"
 import { posts } from "@/data/blog"
 import { caseStudies } from "@/data/case-studies"
 import { getProject } from "@/data/projects"
+import { serviceHref } from "@/data/service-slugs"
+import { servicesIn } from "@/data/services"
 import { site } from "@/data/site"
 import { absoluteUrl } from "@/lib/seo"
 
@@ -18,7 +20,7 @@ export async function GET() {
 
 > ${t("description")}
 
-TEOS IT (${site.legalName}) is a software development company in Novi Sad, Serbia, founded by ${site.founder.name}. We design, build and launch mobile apps (React Native, Expo, iOS, Android), web platforms (Next.js), backends and APIs, and AI features, and provide dedicated developers to existing teams. Clients are startups and companies across Europe, mainly Germany, Switzerland and Serbia. We work in English and Serbian.
+TEOS IT (${site.legalName}) is a software development company founded by ${site.founder.name}, based in ${site.address.en} (CET). We design, build and launch mobile apps (React Native, Expo, iOS, Android), web platforms (Next.js), backends and APIs, and AI features, and provide dedicated developers to existing teams. We work with startups and companies in Western Europe (Germany, Switzerland, Austria, the Netherlands, Belgium, the UK) and the US. Clients so far are in Germany, Switzerland, Slovenia and Serbia. We work in English and Serbian.
 
 Contact: ${site.email} · Free 30-minute intro call: ${site.bookingUrl}
 
@@ -29,6 +31,15 @@ Contact: ${site.email} · Free 30-minute intro call: ${site.bookingUrl}
 - [About](${page("/about")}): the team and how we work
 - [Contact](${page("/contact")}): contact form and booking link
 - [Blog](${page("/blog")}): articles on app development, React Native, MVP costs and AI
+
+## Services
+
+${servicesIn("en")
+  .map(
+    ({ slug, content }) =>
+      `- [${content.name}](${page(serviceHref(slug))}): ${content.metaDescription}`
+  )
+  .join("\n")}
 
 ## Case studies
 

@@ -16,11 +16,13 @@ import {
   projectHref,
   projectTransitionName,
 } from "@/components/site/project-card"
-import { container } from "@/components/site/section"
+import { ArrowLink, container } from "@/components/site/section"
 import { SplitText } from "@/components/site/split-text"
 import { Badge } from "@/components/ui/badge"
 import { caseStudies, getCaseStudy } from "@/data/case-studies"
 import { getProject, projects } from "@/data/projects"
+import { serviceHref } from "@/data/service-slugs"
+import { getService, servicesIn } from "@/data/services"
 import { Link } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
 import { ogImage, pageMetadata } from "@/lib/seo"
@@ -45,7 +47,9 @@ export async function generateMetadata({
   return pageMetadata({
     locale,
     href: { pathname: "/work/[slug]", params: { slug: study.slug } },
-    title: t("metaTitle", { name: getProject(study.slug).name }),
+    title:
+      study.metaTitle?.[locale] ??
+      t("metaTitle", { name: getProject(study.slug).name }),
     description: study.lead[locale],
     image: ogImage.caseStudy(locale, study.slug),
   })
@@ -72,6 +76,9 @@ export default async function CaseStudyPage({
   const tMeta = await getTranslations("Metadata")
   const tHeader = await getTranslations("Header")
   const project = getProject(study.slug)
+  const services = servicesIn(locale).filter(({ slug }) =>
+    getService(slug)?.projects.includes(study.slug)
+  )
 
   return (
     <>
@@ -247,6 +254,26 @@ export default async function CaseStudyPage({
             </div>
           </div>
         </section>
+
+        {services.length > 0 && (
+          <section
+            className={cn(
+              container,
+              "grid gap-x-16 gap-y-6 pt-16 pb-10 lg:grid-cols-2"
+            )}
+          >
+            <h2 className="text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
+              {t("services")}
+            </h2>
+            <div className="flex flex-col items-start gap-4">
+              {services.map(({ slug, content }) => (
+                <ArrowLink key={slug} href={serviceHref(slug)}>
+                  {content.name}
+                </ArrowLink>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Next case study */}
         <section className={cn(container, "pt-16 pb-[120px]")}>

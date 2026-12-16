@@ -140,6 +140,17 @@
     },
     "marquee": "Hajde da napravimo nešto dobro"
   },
+  "ServicePage": {
+    "allServices": "Sve usluge",
+    "cta": "Opišite nam projekat",
+    "fit": {
+      "yes": "Dobar izbor",
+      "no": "Bolje sa nekim drugim"
+    },
+    "faq": "Česta pitanja",
+    "related": "Povezane usluge",
+    "posts": "Vredi pročitati"
+  },
   "Services": {
     "metaTitle": "Izrada mobilnih aplikacija, web sajtova i AI rešenja | TEOS IT",
     "metaDescription": "Izrada mobilnih aplikacija u React Native-u, izrada web sajtova i platformi u Next.js-u, backend i API, AI funkcionalnosti, UI/UX dizajn i programeri za vaš tim — softverski studio iz Novog Sada.",
@@ -234,12 +245,12 @@
         "team": {
           "title": "Posvećeni tim",
           "body": "Inženjeri koji svakog meseca rade na vašem proizvodu. Najbolje za kontinuirani razvoj.",
-          "price": "Od 35 € / sat"
+          "price": "Mesečno, ponuda posle razgovora"
         },
         "consulting": {
           "title": "Konsultacije i audit",
           "body": "Code review, saveti za arhitekturu ili plan za aplikaciju koja je zapela.",
-          "price": "45 € / sat"
+          "price": "Ponuda posle razgovora"
         }
       }
     },
@@ -302,6 +313,7 @@
     "whatWeDid": "Šta smo uradili",
     "screensLabel": "Ekrani",
     "results": "Rezultati",
+    "services": "Treba vam nešto slično?",
     "next": "Sledeća studija slučaja"
   },
   "About": {

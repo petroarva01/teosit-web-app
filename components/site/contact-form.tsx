@@ -11,6 +11,7 @@ import {
   serviceOptions,
   type ContactField,
   type ContactState,
+  type ServiceOption,
 } from "@/data/contact"
 import { site } from "@/data/site"
 import { Link } from "@/i18n/navigation"
@@ -26,21 +27,36 @@ const fieldClass =
 const labelClass = "text-[15px] font-semibold"
 
 /** Contact form with an inline "sent" panel; "send another" starts fresh. */
-function ContactForm() {
+function ContactForm({
+  defaultServices = ["mobile"],
+}: {
+  /** Ticked when the form opens */
+  defaultServices?: ServiceOption[]
+}) {
   const [attempt, setAttempt] = React.useState(0)
   return (
-    <ContactFormInner key={attempt} onReset={() => setAttempt((n) => n + 1)} />
+    <ContactFormInner
+      key={attempt}
+      defaultServices={defaultServices}
+      onReset={() => setAttempt((n) => n + 1)}
+    />
   )
 }
 
-function ContactFormInner({ onReset }: { onReset: () => void }) {
+function ContactFormInner({
+  defaultServices,
+  onReset,
+}: {
+  defaultServices: ServiceOption[]
+  onReset: () => void
+}) {
   const t = useTranslations("Contact")
   const locale = useLocale()
   const [state, formAction, pending] = React.useActionState<
     ContactState,
     FormData
   >(sendContactMessage.bind(null, locale), { status: "idle" })
-  const [services, setServices] = React.useState<string[]>(["mobile"])
+  const [services, setServices] = React.useState<string[]>(defaultServices)
   const sentRef = React.useRef<HTMLDivElement>(null)
   const submitted = React.useRef<FormData | null>(null)
 

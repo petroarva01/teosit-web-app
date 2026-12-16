@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Software Development Company in Novi Sad, Serbia | TEOS IT",
-    "description": "TEOS IT is a software development studio in Novi Sad, Serbia. We build React Native mobile apps, web platforms, backends and AI features for startups and companies across Europe.",
+    "title": "React Native App Development Agency for Europe & the US | TEOS IT",
+    "description": "We design, build and launch React Native apps, web platforms and AI features for startups and companies in Europe and the US. You work directly with the engineers.",
     "home": "Home"
   },
   "Header": {
@@ -18,7 +18,7 @@
     "menu": "Menu"
   },
   "Footer": {
-    "tagline": "Mobile, web and AI development studio from Novi Sad, Serbia.",
+    "tagline": "React Native, web and AI development for companies in Europe and the US.",
     "bookCall": "Book a free call",
     "servicesTitle": "Services",
     "services": {
@@ -48,12 +48,12 @@
       "word": "Apps",
       "left": "from sketch",
       "right": "to store.",
-      "lead": "We design, build and launch mobile apps, web platforms and AI features for companies in Germany, Switzerland and Serbia.",
+      "lead": "We design, build and launch React Native apps, web platforms and AI features with companies in Europe and the US.",
       "primary": "Book a free 30-min call",
       "phoneAlt": "The Amplitude finance app on a phone",
       "tags": {
         "apps": "iOS · Android · Web · AI",
-        "markets": "Germany · Switzerland · Serbia",
+        "markets": "Western Europe · USA",
         "location": "Novi Sad, CET"
       }
     },
@@ -140,9 +140,20 @@
     },
     "marquee": "Let’s build something good"
   },
+  "ServicePage": {
+    "allServices": "All services",
+    "cta": "Tell us about your project",
+    "fit": {
+      "yes": "A good fit",
+      "no": "Better with someone else"
+    },
+    "faq": "Common questions",
+    "related": "Related services",
+    "posts": "Worth reading"
+  },
   "Services": {
     "metaTitle": "Mobile App, Web & AI Development Services | TEOS IT",
-    "metaDescription": "Mobile app development with React Native, web development with Next.js, backend and APIs, AI features, UI/UX design and dedicated developers — from a software studio in Novi Sad, Serbia.",
+    "metaDescription": "React Native mobile apps, Next.js web platforms, backend and APIs, AI features, UI/UX design and developers for your team. Projects from €10,000.",
     "eyebrow": "Services",
     "title": "From idea to the App Store — and everything in between.",
     "lead": "Hire us for a full product, a single piece of it, or as an extension of your team. Mobile is our core; web, backend, AI and design are how we make it whole.",
@@ -234,12 +245,12 @@
         "team": {
           "title": "Dedicated team",
           "body": "Engineers working on your product every month. Best for ongoing development.",
-          "price": "From €35 / hour"
+          "price": "Monthly, quoted after a call"
         },
         "consulting": {
           "title": "Consulting & audit",
           "body": "Code review, architecture advice or a rescue plan for an app that’s stuck.",
-          "price": "€45 / hour"
+          "price": "Quoted after a call"
         }
       }
     },
@@ -270,8 +281,8 @@
     }
   },
   "Work": {
-    "metaTitle": "Case Studies: Mobile & Web Apps We Built | TEOS IT",
-    "metaDescription": "Fintech, energy, booking and lifestyle apps designed, built and shipped by TEOS IT, a software development company from Novi Sad, Serbia.",
+    "metaTitle": "Case Studies: Fintech, SaaS & Travel Apps | TEOS IT",
+    "metaDescription": "See the fintech, energy, booking and travel products we designed, built and shipped with React Native and Next.js, and what we did on each one.",
     "eyebrow": "Case studies",
     "title": "Apps people download, use and come back to.",
     "lead": "Fintech, energy, booking and lifestyle apps — built, shipped and maintained by the same team.",
@@ -302,11 +313,12 @@
     "whatWeDid": "What we did",
     "screensLabel": "Screens",
     "results": "Results",
+    "services": "Need something like this?",
     "next": "Next case study"
   },
   "About": {
-    "metaTitle": "About TEOS IT — Software Engineers in Novi Sad, Serbia",
-    "metaDescription": "TEOS IT is a small software development team from Novi Sad, Serbia, led by Petro Arva. Senior engineers, direct communication and clients across Europe.",
+    "metaTitle": "About TEOS IT: Senior React Native Engineers",
+    "metaDescription": "A small team led by Petro Arva, who has led React Native teams on fintech and e-commerce products. You talk to the engineers, not to an account manager.",
     "eyebrow": "About TEOS IT",
     "title": "A small studio, on purpose.",
     "lead": "We keep the team small so the people who plan your product are the same people who build it. Fewer meetings, fewer hand-offs, better software.",
@@ -342,7 +354,7 @@
       }
     },
     "location": {
-      "title": "Based in Serbia, working with Europe.",
+      "title": "Based in Serbia, working with Europe and the US.",
       "body": "Same or similar time zone as most of our clients, fluent English, and EU-friendly invoicing.",
       "facts": {
         "location": {
@@ -370,8 +382,8 @@
   },
   "Blog": {
     "metaTitle": "Blog: App Development, React Native & AI | TEOS IT",
-    "metaDescription": "Practical articles on mobile app development, React Native, MVP costs, App Store review and AI features, from a software studio in Novi Sad, Serbia.",
-    "postMetaTitle": "{title} — TEOS IT Blog",
+    "metaDescription": "Practical articles on React Native, MVP costs, App Store review and AI features, written by the engineers who build the apps.",
+    "postMetaTitle": "{title} | TEOS IT",
     "eyebrow": "Blog",
     "title": "Notes from building apps.",
     "lead": "What we learn shipping React Native, web and AI products — written for founders and developers.",
@@ -391,8 +403,8 @@
     }
   },
   "Contact": {
-    "metaTitle": "Contact TEOS IT — Software Development in Novi Sad, Serbia",
-    "metaDescription": "Tell us what you're building. Send a few lines or book a free 30-minute call with a software development studio in Novi Sad, Serbia.",
+    "metaTitle": "Book a Free App Consultation | TEOS IT",
+    "metaDescription": "Tell us what you're building. Send a few lines or book a free 30-minute call about scope, cost and timeline. You'll hear back from Petro, not a sales team.",
     "eyebrow": "Contact",
     "title": "Tell us what you're building.",
     "lead": "Send a few lines or book a call directly. You'll hear back from Petro, not a sales team.",

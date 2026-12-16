@@ -14,7 +14,12 @@ const objects = {
   outsourcing: "team",
 } as const
 
-type Service = { key: keyof typeof objects; title: string; body: string }
+type Service = {
+  key: keyof typeof objects
+  title: string
+  body: string
+  href: React.ComponentProps<typeof Link>["href"]
+}
 
 /**
  * The four services as wide cards. On large screens each one sticks and the
@@ -79,7 +84,7 @@ function ServiceCard({
             {item.body}
           </p>
           <Link
-            href={{ pathname: "/services", hash: item.key }}
+            href={item.href}
             aria-label={item.title}
             className="mt-2 grid size-14 place-items-center rounded-full border border-input text-2xl text-highlight transition-colors hover:border-highlight hover:bg-secondary"
           >

@@ -5,12 +5,13 @@ import { getTranslations } from "next-intl/server"
 
 import { getPost, posts } from "@/data/blog"
 import { caseStudies, getCaseStudy } from "@/data/case-studies"
+import { getService, servicesIn } from "@/data/services"
 import { routing, type Locale } from "@/i18n/routing"
 import { designedCaseStudies } from "@/lib/seo"
 
 /**
- * Generated 1200×630 share images for blog posts and case studies that
- * don't have a designed one in public/og. URLs end in ".png" so the
+ * Generated 1200×630 share images for blog posts, service pages and case
+ * studies that don't have a designed one in public/og. URLs end in ".png" so the
  * locale proxy leaves them alone: /og-image/en/blog/mvp-cost.png
  */
 export const dynamicParams = false
@@ -21,6 +22,11 @@ export function generateStaticParams() {
     ...caseStudies
       .filter((c) => !designedCaseStudies.includes(c.slug))
       .map((c) => ({ locale, kind: "work", file: `${c.slug}.png` })),
+    ...servicesIn(locale).map((s) => ({
+      locale,
+      kind: "services",
+      file: `${s.slug}.png`,
+    })),
   ])
 }
 
@@ -117,6 +123,14 @@ export async function GET(
     title = post.title[locale]
     subtitle = truncate(post.excerpt[locale], 120)
     visual = <TriangleMotif />
+  } else if (kind === "services") {
+    const content = getService(slug)?.content[locale]
+    if (!content) return new Response("Not found", { status: 404 })
+    const t = await getTranslations({ locale, namespace: "Header" })
+    eyebrow = t("services")
+    title = content.title
+    subtitle = truncate(content.metaDescription, 120)
+    visual = <TriangleMotif />
   } else {
     const study = getCaseStudy(slug)
     if (!study) return new Response("Not found", { status: 404 })
@@ -160,7 +174,7 @@ export async function GET(
           flexDirection: "column",
           justifyContent: "space-between",
           height: "100%",
-          width: kind === "blog" ? 640 : 560,
+          width: kind === "work" ? 560 : 640,
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- rendered by Satori */}

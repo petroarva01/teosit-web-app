@@ -1,8 +1,10 @@
 import Image from "next/image"
-import { getTranslations } from "next-intl/server"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { CookieSettingsButton } from "@/components/site/consent"
 import { Button } from "@/components/ui/button"
+import { serviceHref } from "@/data/service-slugs"
+import { servicesIn } from "@/data/services"
 import { site } from "@/data/site"
 import { Link } from "@/i18n/navigation"
 
@@ -43,6 +45,18 @@ function FooterColumn({
 
 async function Footer() {
   const t = await getTranslations("Footer")
+  const landingPages = servicesIn(await getLocale())
+  const services = landingPages.length
+    ? landingPages.map(({ slug, content }) => ({
+        key: slug,
+        href: serviceHref(slug),
+        name: content.name,
+      }))
+    : serviceKeys.map((key) => ({
+        key,
+        href: { pathname: "/services", hash: key } as const,
+        name: t(`services.${key}`),
+      }))
 
   return (
     <footer className="mt-auto border-t bg-card text-on-dark">
@@ -70,13 +84,9 @@ async function Footer() {
           </div>
           <div className="grid flex-[2_1_480px] grid-cols-1 gap-8 sm:grid-cols-3">
             <FooterColumn title={t("servicesTitle")}>
-              {serviceKeys.map((key) => (
-                <Link
-                  key={key}
-                  href={{ pathname: "/services", hash: key }}
-                  className={linkClass}
-                >
-                  {t(`services.${key}`)}
+              {services.map((item) => (
+                <Link key={item.key} href={item.href} className={linkClass}>
+                  {item.name}
                 </Link>
               ))}
             </FooterColumn>

@@ -30,6 +30,8 @@ type LocalizedImage = { src: StaticImageData; alt: Localized }
 
 export type CaseStudy = {
   slug: Exclude<ProjectSlug, "check-solar">
+  /** Says what was built, for search results; falls back to the name */
+  metaTitle?: Partial<Localized>
   eyebrow: Localized
   title: Localized
   lead: Localized
@@ -62,6 +64,9 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "amplitude",
+    metaTitle: {
+      en: "Amplitude: React Native Fintech App for Germany | TEOS IT",
+    },
     eyebrow: {
       en: "Case study · Fintech · Germany",
       sr: "Studija slučaja · Fintech · Nemačka",
@@ -205,6 +210,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "bukiraj",
+    metaTitle: { en: "Bukiraj: Booking SaaS Built with Next.js | TEOS IT" },
     eyebrow: {
       en: "Case study · Beauty & wellness · Serbia",
       sr: "Studija slučaja · Lepota i wellness · Srbija",
@@ -214,7 +220,7 @@ export const caseStudies: CaseStudy[] = [
       sr: "Bukiraj: online zakazivanje 24/7 za salone, bez telefonskih poziva.",
     },
     lead: {
-      en: "How we designed and built a booking SaaS for hair, beauty and wellness salons in Serbia — live, with paid plans.",
+      en: "How we designed and built a booking SaaS for hair, beauty and wellness salons — live, with paid plans.",
       sr: "Kako smo dizajnirali i napravili SaaS za zakazivanje za frizerske, kozmetičke i wellness salone u Srbiji — živ, sa plaćenim paketima.",
     },
     heroAlt: {
@@ -339,6 +345,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "myrv",
+    metaTitle: { en: "My RV: Offline Camper App in React Native | TEOS IT" },
     eyebrow: {
       en: "Case study · Travel · Europe, USA & Canada",
       sr: "Studija slučaja · Putovanja · Evropa, SAD i Kanada",
@@ -483,6 +490,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "kellion",
+    metaTitle: { en: "Kellion: Offline App in Six Languages | TEOS IT" },
     eyebrow: {
       en: "Case study · Faith & spirituality · Android",
       sr: "Studija slučaja · Vera i duhovnost · Android",
@@ -627,6 +635,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "hortium",
+    metaTitle: { en: "Hortium: Offline Garden Planner App | TEOS IT" },
     eyebrow: {
       en: "Case study · Gardening · Android",
       sr: "Studija slučaja · Baštovanstvo · Android",

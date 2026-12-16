@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "TEOS IT",
     short_name: "TEOS IT",
     description:
-      "Software development studio in Novi Sad, Serbia: mobile apps, web platforms and AI features.",
+      "React Native apps, web platforms and AI features for companies in Europe and the US.",
     start_url: "/",
     display: "browser",
     background_color: "#0a0813",

@@ -5,11 +5,20 @@ import { useParams } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { serviceLocales } from "@/data/service-slugs"
 import { Link, usePathname } from "@/i18n/navigation"
-import { routing } from "@/i18n/routing"
+import { routing, type Locale } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
 
 type Href = React.ComponentProps<typeof Link>["href"]
+
+/** The same page in another language, or the closest one that exists there. */
+function hrefIn(locale: Locale, pathname: string, params: object) {
+  if (pathname === "/services/[slug]" && !serviceLocales.includes(locale)) {
+    return "/services"
+  }
+  return { pathname, params } as Href
+}
 
 /** EN / SR pill switch that keeps the visitor on the same page. */
 function LocaleSwitcher({ className }: { className?: string }) {
@@ -35,7 +44,7 @@ function LocaleSwitcher({ className }: { className?: string }) {
           nativeButton={false}
           render={
             <Link
-              href={{ pathname, params } as Href}
+              href={hrefIn(l, pathname, params)}
               locale={l}
               lang={l}
               aria-current={l === locale ? "true" : undefined}

@@ -16,17 +16,25 @@ function JsonLd({ data }: { data: Thing | Thing[] }) {
   )
 }
 
+/** The markets we work for, as ISO country codes. */
+export const areaServed = ["DE", "CH", "AT", "NL", "BE", "GB", "US"].map(
+  (code) => ({ "@type": "Country", name: code })
+)
+
 export const organizationId = `${site.url}/#organization`
 const websiteId = `${site.url}/#website`
 export const founderId = `${site.url}/#founder`
 
-/** The studio as a local business, the site and its founder: on every page. */
+/**
+ * The studio, the site and its founder: on every page. An Organization, not a
+ * local business: clients come from abroad, not from around Novi Sad.
+ */
 function siteGraph(locale: Locale, description: string): Thing {
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfessionalService",
+        "@type": "Organization",
         "@id": organizationId,
         name: "TEOS IT",
         legalName: site.legalName,
@@ -42,15 +50,7 @@ function siteGraph(locale: Locale, description: string): Thing {
           addressRegion: "Vojvodina",
           addressCountry: "RS",
         },
-        geo: {
-          "@type": "GeoCoordinates",
-          latitude: 45.2671,
-          longitude: 19.8335,
-        },
-        areaServed: [
-          { "@type": "Country", name: "Serbia" },
-          { "@type": "Place", name: "Europe" },
-        ],
+        areaServed,
         knowsLanguage: ["en", "sr"],
         knowsAbout: [
           "Software development",

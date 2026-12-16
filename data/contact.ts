@@ -9,6 +9,8 @@ export const serviceOptions = [
   "team",
 ] as const
 
+export type ServiceOption = (typeof serviceOptions)[number]
+
 export const budgetOptions = [
   "unsure",
   "under10",
