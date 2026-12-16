@@ -25,7 +25,7 @@ const components: MDXComponents = {
   ul: ({ className, ...props }) => (
     <ul
       className={cn(
-        "flex list-disc flex-col gap-2 pl-6 text-foreground-soft marker:text-primary",
+        "flex list-disc flex-col gap-2 pl-6 text-foreground-soft marker:text-highlight",
         className
       )}
       {...props}
@@ -34,7 +34,7 @@ const components: MDXComponents = {
   ol: ({ className, ...props }) => (
     <ol
       className={cn(
-        "flex list-decimal flex-col gap-2 pl-6 text-foreground-soft marker:font-mono marker:text-primary",
+        "flex list-decimal flex-col gap-2 pl-6 text-foreground-soft marker:font-mono marker:text-highlight",
         className
       )}
       {...props}
@@ -49,7 +49,7 @@ const components: MDXComponents = {
         rel: "noopener noreferrer",
       })}
       className={cn(
-        "font-medium text-primary underline underline-offset-4 transition-colors hover:text-accent-foreground",
+        "font-medium text-highlight underline underline-offset-4 transition-colors hover:text-accent-foreground",
         className
       )}
       {...props}

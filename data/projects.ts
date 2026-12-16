@@ -1,11 +1,3 @@
-import type { StaticImageData } from "next/image"
-
-import amplitudeImage from "@/assets/projects/amplitude.png"
-import bukirajImage from "@/assets/projects/bukiraj.png"
-import checkSolarImage from "@/assets/projects/checksolar.png"
-import hortiumImage from "@/assets/projects/hortium.png"
-import kellionImage from "@/assets/projects/kellion.png"
-import myrvImage from "@/assets/projects/myrv.png"
 import type { Locale } from "@/i18n/routing"
 
 type Localized<T = string> = Record<Locale, T>
@@ -27,16 +19,11 @@ export type Project = {
   /** Store / website links shown on the Work page, in display order */
   links: { label: string; url: Localized }[]
   hasCaseStudy: boolean
-  /** 1600×1000 composite, already on the project's tint color */
-  image: {
-    src: StaticImageData
-    alt: Localized
-    /** Phone screenshots are anchored to the top when cropped */
-    position: "top" | "center"
-  }
-  /** Short label on the floating hero card */
+  /** Describes the 3D device that shows the project */
+  imageAlt: Localized
+  /** Short label in the results list on Home */
   heroMeta?: Localized
-  /** Copy for the compact card in "Selected work" on Home */
+  /** Copy for the results section on Home */
   home?: {
     label: Localized
     title: Localized
@@ -89,10 +76,9 @@ export const projects: Project[] = [
       },
     ],
     hasCaseStudy: true,
-    image: {
-      src: amplitudeImage,
-      alt: { en: "Amplitude app dashboard", sr: "Amplitude aplikacija" },
-      position: "top",
+    imageAlt: {
+      en: "Amplitude on two phones: lifestyle budget and income",
+      sr: "Amplitude na dva telefona: lifestyle budžet i prihodi",
     },
     heroMeta: {
       en: "Mobile · Fintech · Germany",
@@ -147,10 +133,9 @@ export const projects: Project[] = [
       },
     ],
     hasCaseStudy: false,
-    image: {
-      src: checkSolarImage,
-      alt: { en: "Check Solar website", sr: "Check Solar sajt" },
-      position: "center",
+    imageAlt: {
+      en: "Check Solar website on a laptop",
+      sr: "Check Solar sajt na laptopu",
     },
     heroMeta: {
       en: "Web · Energy · Germany",
@@ -205,10 +190,9 @@ export const projects: Project[] = [
       },
     ],
     hasCaseStudy: true,
-    image: {
-      src: bukirajImage,
-      alt: { en: "Bukiraj booking calendar", sr: "Bukiraj kalendar termina" },
-      position: "center",
+    imageAlt: {
+      en: "Bukiraj website on a laptop",
+      sr: "Bukiraj sajt na laptopu",
     },
     heroMeta: {
       en: "Web SaaS · Beauty & wellness",
@@ -266,13 +250,9 @@ export const projects: Project[] = [
       },
     ],
     hasCaseStudy: true,
-    image: {
-      src: myrvImage,
-      alt: {
-        en: "My RV app screens: vehicle tanks, map, campsite detail",
-        sr: "My RV: rezervoari vozila, mapa, detalj kampa",
-      },
-      position: "top",
+    imageAlt: {
+      en: "My RV on two phones: map of campsites and vehicle tanks",
+      sr: "My RV na dva telefona: mapa kampova i rezervoari vozila",
     },
     heroMeta: {
       en: "Mobile · Travel · Europe & USA",
@@ -330,13 +310,9 @@ export const projects: Project[] = [
       },
     ],
     hasCaseStudy: true,
-    image: {
-      src: kellionImage,
-      alt: {
-        en: "Kellion app screens: calendar, prayer, reminders",
-        sr: "Kellion: kalendar, molitva, podsetnici",
-      },
-      position: "top",
+    imageAlt: {
+      en: "Kellion on two phones: saint of the day and church calendar",
+      sr: "Kellion na dva telefona: svetac dana i crkveni kalendar",
     },
     home: {
       label: {
@@ -387,13 +363,9 @@ export const projects: Project[] = [
       },
     ],
     hasCaseStudy: true,
-    image: {
-      src: hortiumImage,
-      alt: {
-        en: "Hortium app screens: today, my garden, planner",
-        sr: "Hortium: danas, moja bašta, planer",
-      },
-      position: "top",
+    imageAlt: {
+      en: "Hortium on two phones: garden today and sowing calendar",
+      sr: "Hortium na dva telefona: bašta danas i kalendar setve",
     },
     colors: {
       bg: "#DCEFE0",
@@ -410,8 +382,6 @@ export function getProject(slug: ProjectSlug) {
   if (!project) throw new Error(`Unknown project: ${slug}`)
   return project
 }
-
-export const heroProjects: ProjectSlug[] = ["amplitude", "check-solar", "myrv"]
 
 export const featuredProjects: ProjectSlug[] = [
   "amplitude",

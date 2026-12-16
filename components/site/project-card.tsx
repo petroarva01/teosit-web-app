@@ -1,9 +1,11 @@
 import type * as React from "react"
 import { ViewTransition } from "react"
-import Image from "next/image"
 
+import { Object3D } from "@/components/site/object-3d"
+import { ObjectStill } from "@/components/site/object-still"
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
+import type { CaseStudy } from "@/data/case-studies"
 import type { Project } from "@/data/projects"
 import { Link } from "@/i18n/navigation"
 import type { Locale } from "@/i18n/routing"
@@ -33,134 +35,134 @@ function projectColors({ colors }: Project) {
   } as React.CSSProperties
 }
 
-/** Project composite, cropped to the card's screen area. */
-function ProjectImage({
+/**
+ * The project on its device in 3D: phones for apps, a laptop for web.
+ * Small screens get the same picture as an image.
+ */
+function ProjectObject({
   project,
   locale,
   sizes,
-  loading,
-  priority = false,
-  position = project.image.position,
+  priority,
   className,
 }: {
   project: Project
   locale: Locale
   sizes: string
-  loading?: "eager" | "lazy"
-  /** The page's LCP image: load right away, ahead of scripts */
   priority?: boolean
-  position?: Project["image"]["position"]
   className?: string
 }) {
   return (
-    <div
-      className={cn("relative overflow-hidden bg-(--project-inner)", className)}
+    <Object3D
+      object={project.slug}
+      desktopOnly
+      className={cn("overflow-hidden", className)}
+      handleClassName="max-w-[70%]"
     >
-      <Image
-        src={project.image.src}
-        alt={project.image.alt[locale]}
-        fill
+      <ObjectStill
+        name={project.slug}
+        alt={project.imageAlt[locale]}
         sizes={sizes}
-        loading={priority ? "eager" : loading}
-        fetchPriority={priority ? "high" : undefined}
-        placeholder="blur"
-        className={cn(
-          "object-cover",
-          position === "top" ? "object-top" : "object-center"
-        )}
+        priority={priority}
+        className="p-[7%] lg:p-[7%]"
       />
-    </div>
+    </Object3D>
   )
 }
 
-/** Small floating card in the Home hero. */
-function FloatingProjectCard({
+/** One project in "Results" on Home: image, story and the numbers. */
+function ProjectResult({
+  id,
   project,
-  locale,
-  featured = false,
-  className,
-}: {
-  project: Project
-  locale: Locale
-  /** The top card in the hero gets a taller screen area */
-  featured?: boolean
-  className?: string
-}) {
-  return (
-    <Link
-      href={projectHref(project)}
-      data-cursor="view"
-      data-tilt
-      className={cn("block rounded-3xl", className)}
-    >
-      <Card
-        data-spotlight
-        className="gap-3.5 rounded-3xl border-0 bg-(--project-bg) p-[18px] text-(--project-text) ring-0"
-        style={projectColors(project)}
-      >
-        <ProjectImage
-          project={project}
-          locale={locale}
-          sizes="280px"
-          // Above the fold on desktop
-          loading="eager"
-          className={cn("rounded-[14px]", featured ? "h-[170px]" : "h-[150px]")}
-        />
-        <div className="flex flex-col gap-0.5">
-          <span className="font-heading text-xl font-semibold">
-            {project.name}
-          </span>
-          <span className="font-mono text-xs text-(--project-label)">
-            {project.heroMeta?.[locale]}
-          </span>
-        </div>
-      </Card>
-    </Link>
-  )
-}
-
-/** Compact card for "Selected work" on Home. */
-function ProjectCard({
-  project,
+  results = [],
+  resultsLabel,
+  readCaseStudy,
   locale,
 }: {
+  id: string
   project: Project
+  /** From the case study; projects without one show no numbers */
+  results?: CaseStudy["results"]
+  resultsLabel: string
+  readCaseStudy: string
   locale: Locale
 }) {
   const home = project.home
   if (!home) return null
+  const linkClass =
+    "text-highlight underline-offset-4 transition-colors hover:underline"
 
   return (
-    <Link
-      href={projectHref(project)}
-      data-cursor="view"
-      data-tilt
-      className="group block h-full rounded-[28px]"
+    <article
+      id={id}
+      className="flex scroll-mt-28 flex-col gap-8"
+      style={projectColors(project)}
     >
-      <Card
-        data-spotlight
-        className="h-full gap-6 rounded-[28px] border-0 bg-(--project-bg) p-8 text-(--project-text) ring-0 transition-[translate,box-shadow] duration-350 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:-translate-y-1.5 group-hover:shadow-[0_28px_50px_-28px_rgba(27,25,54,0.4)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
-        style={projectColors(project)}
+      <ProjectObject
+        project={project}
+        locale={locale}
+        sizes="(min-width: 1240px) 812px, (min-width: 1024px) 65vw, 100vw"
+        className="aspect-16/10 rounded-[28px] bg-[radial-gradient(120%_90%_at_50%_20%,#33246f,#130d2b)]"
+      />
+      <div
+        className={cn(
+          "grid gap-x-12 gap-y-8",
+          results.length > 0 && "xl:grid-cols-[1fr_300px]"
+        )}
       >
-        <ProjectImage
-          project={project}
-          locale={locale}
-          sizes="(min-width: 1240px) 540px, (min-width: 1024px) 45vw, 100vw"
-          className="h-[300px] rounded-[18px]"
-        />
-        <div className="flex flex-col gap-2.5">
-          <span className="font-mono text-[13px] text-(--project-label)">
+        <div className="flex flex-col gap-4">
+          <span className="font-mono text-[13px] text-muted-foreground">
             {home.label[locale]}
           </span>
-          <h3 className="text-[30px] leading-tight font-semibold tracking-[-0.02em]">
+          <h3 className="text-[clamp(26px,2.6vw,34px)] leading-[1.12] font-semibold tracking-[-0.025em]">
             {home.title[locale]}
           </h3>
-          <p className="text-base leading-[1.55] text-(--project-body)">
+          <p className="max-w-[36em] text-[17px] leading-[1.6] text-muted-foreground">
             {home.body[locale]}
           </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-3 text-base font-semibold">
+            {project.hasCaseStudy && (
+              <Link href={projectHref(project)} className={linkClass}>
+                {readCaseStudy}
+                <span className="sr-only">: {project.name}</span>{" "}
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
+            {project.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.url[locale]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                {link.label} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
         </div>
-      </Card>
-    </Link>
+        {results.length > 0 && (
+          <ul
+            aria-label={resultsLabel}
+            className="grid content-start gap-x-6 sm:max-xl:grid-cols-3"
+          >
+            {results.map((result) => (
+              <li
+                key={result.label.en}
+                className="grid grid-cols-[88px_1fr] items-baseline gap-4 border-t py-4 sm:max-xl:grid-cols-1 sm:max-xl:gap-1.5"
+              >
+                <span className="font-heading text-[28px] leading-none font-bold tracking-[-0.02em] text-highlight">
+                  {result.value[locale]}
+                </span>
+                <span className="text-sm leading-[1.45] text-muted-foreground">
+                  {result.label[locale]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </article>
   )
 }
 
@@ -192,13 +194,12 @@ function WorkProjectCard({
         share="morph"
         default="none"
       >
-        <ProjectImage
+        <ProjectObject
           project={project}
           locale={locale}
-          position="top"
           priority={priority}
           sizes="(min-width: 1240px) 560px, (min-width: 1024px) 45vw, 100vw"
-          className="aspect-16/10 self-center rounded-[20px]"
+          className="aspect-16/10 self-center rounded-[20px] bg-(--project-inner)"
         />
       </ViewTransition>
       <div className="flex flex-col justify-center gap-[18px]">
@@ -249,7 +250,6 @@ export {
   projectTransitionName,
   projectColors,
   projectHref,
-  FloatingProjectCard,
-  ProjectCard,
+  ProjectResult,
   WorkProjectCard,
 }

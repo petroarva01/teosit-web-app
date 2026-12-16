@@ -86,7 +86,7 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
           height="38"
           viewBox="0 0 14 12"
           aria-hidden="true"
-          className="fill-primary"
+          className="fill-highlight"
         >
           <path d="M7 1L13 11H1Z" />
         </svg>
@@ -252,7 +252,7 @@ function ContactFormInner({ onReset }: { onReset: () => void }) {
             link: (chunks) => (
               <Link
                 href="/privacy"
-                className="text-primary underline underline-offset-2"
+                className="text-highlight underline underline-offset-2"
               >
                 {chunks}
               </Link>

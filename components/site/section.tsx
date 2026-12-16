@@ -18,7 +18,7 @@ function ArrowLink({
   return (
     <Link
       className={cn(
-        "inline-flex items-center gap-2 text-base font-semibold text-foreground transition-colors hover:text-primary",
+        "inline-flex items-center gap-2 text-base font-semibold text-foreground transition-colors hover:text-highlight",
         className
       )}
       {...props}
@@ -40,7 +40,7 @@ function TriangleIcon({
     <svg
       viewBox="0 0 14 12"
       aria-hidden="true"
-      className={cn("shrink-0 text-primary", className)}
+      className={cn("shrink-0 text-highlight", className)}
     >
       <path
         d="M7 1L13 11H1Z"
@@ -57,7 +57,7 @@ function Eyebrow({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       className={cn(
-        "font-mono text-[13px] tracking-[0.04em] text-primary uppercase",
+        "font-mono text-[13px] tracking-[0.04em] text-highlight uppercase",
         className
       )}
       {...props}

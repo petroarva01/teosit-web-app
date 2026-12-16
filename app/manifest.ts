@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Software development studio in Novi Sad, Serbia: mobile apps, web platforms and AI features.",
     start_url: "/",
     display: "browser",
-    background_color: "#f6f5fa",
-    theme_color: "#1b1936",
+    background_color: "#0a0813",
+    theme_color: "#0a0813",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml" }],
   }
 }

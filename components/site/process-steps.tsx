@@ -1,22 +1,19 @@
 "use client"
 
 import * as React from "react"
-import {
-  motion,
-  useMotionTemplate,
-  useScroll,
-  useTransform,
-  type MotionValue,
-} from "motion/react"
+import { motion, useMotionValueEvent, useScroll } from "motion/react"
 
+import { Object3D } from "@/components/site/object-3d"
+import { ObjectStill } from "@/components/site/object-still"
+import { container } from "@/components/site/section"
 import { cn } from "@/lib/utils"
 
 type Step = { label: string; title: string; body: string }
 
 /**
- * "How we work": on large screens the section pins while a line of light
- * runs through the steps, lighting each one as the visitor scrolls.
- * Smaller screens get a plain list.
+ * "How we work": the section pins for two and a half screens while a phone
+ * comes together, one layer per step. With reduced motion it is a plain
+ * list next to a picture.
  */
 function ProcessSteps({
   heading,
@@ -25,92 +22,77 @@ function ProcessSteps({
   heading: React.ReactNode
   steps: Step[]
 }) {
-  const ref = React.useRef<HTMLDivElement>(null)
+  const ref = React.useRef<HTMLElement>(null)
+  const [active, setActive] = React.useState(0)
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
   })
-  // Leave a little dwell time at both ends of the pinned range
-  const progress = useTransform(scrollYProgress, [0.05, 0.85], [0, 1])
-  const lineWidth = useMotionTemplate`${useTransform(progress, (p) => p * 100)}%`
-
-  return (
-    <div ref={ref} className="relative lg:h-[260vh]">
-      <div className="flex flex-col gap-12 lg:sticky lg:top-0 lg:flex lg:h-screen lg:justify-center">
-        {heading}
-        <div className="relative">
-          {/* Track and its glowing fill (large screens only) */}
-          <div
-            aria-hidden="true"
-            className="absolute top-0 right-0 left-0 hidden h-0.5 bg-border lg:block"
-          >
-            <motion.div
-              className="relative h-full bg-linear-to-r from-[#60A5FA] via-[#A855F7] to-[#F0ABFC]"
-              style={{ width: lineWidth }}
-            >
-              <span className="absolute top-1/2 right-0 size-3 translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F0ABFC] shadow-[0_0_24px_6px_rgb(168_85_247/0.55)]" />
-            </motion.div>
-          </div>
-          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, i) => (
-              <ProcessStep
-                key={step.title}
-                step={step}
-                index={i}
-                total={steps.length}
-                progress={progress}
-              />
-            ))}
-          </ol>
-        </div>
-      </div>
-    </div>
+  useMotionValueEvent(scrollYProgress, "change", (p) =>
+    setActive(Math.min(steps.length - 1, Math.floor(p * steps.length)))
   )
-}
-
-function ProcessStep({
-  step,
-  index,
-  total,
-  progress,
-}: {
-  step: Step
-  index: number
-  total: number
-  progress: MotionValue<number>
-}) {
-  // Each step lights up as the line reaches the start of its column
-  const start = index / total
-  const opacity = useTransform(progress, [start - 0.05, start + 0.05], [0.3, 1])
-  const glow = useTransform(progress, [start - 0.05, start + 0.05], [0, 1])
-  const last = index === total - 1
 
   return (
-    <li className="relative flex flex-col gap-3 border-t-2 border-foreground pt-5 lg:border-transparent lg:pt-8">
-      <motion.span
-        aria-hidden="true"
-        className="absolute -top-px left-0 hidden size-2.5 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_18px_4px_rgb(168_85_247/0.5)] lg:block"
-        style={{ opacity: glow, scale: glow }}
-      />
-      {/* Opacity only applies on large screens, where the section is pinned */}
-      <motion.div
-        className="flex flex-col gap-3 max-lg:opacity-100!"
-        style={{ opacity }}
-      >
-        <span
+    <section
+      ref={ref}
+      id="process"
+      data-track
+      className="relative mt-[120px] motion-safe:h-[350svh]"
+    >
+      <div className="top-0 motion-safe:sticky motion-safe:h-svh motion-safe:overflow-hidden">
+        <div
           className={cn(
-            "font-mono text-[13px]",
-            last ? "text-primary" : "text-muted-foreground"
+            container,
+            "relative flex h-full flex-col gap-4 pt-24 pb-8 lg:justify-center lg:gap-10 lg:pt-28 lg:pb-12"
           )}
         >
-          {step.label}
-        </span>
-        <h3 className="text-2xl font-semibold">{step.title}</h3>
-        <p className="text-base leading-[1.55] text-muted-foreground">
-          {step.body}
-        </p>
-      </motion.div>
-    </li>
+          <div className="relative z-1 lg:max-w-[50%]">{heading}</div>
+          <Object3D
+            object="layers"
+            className="min-h-[260px] flex-1 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%]"
+            handleClassName="max-w-[460px]"
+          >
+            <ObjectStill name="layers" />
+          </Object3D>
+          <ol className="relative z-1 grid motion-reduce:gap-8 lg:w-[42%]">
+            {steps.map((step, i) => {
+              const current = i === active
+              return (
+                <li
+                  key={step.title}
+                  aria-current={current ? "step" : undefined}
+                  className={cn(
+                    // Small screens: one step at a time, in the same place
+                    "relative flex flex-col gap-1.5 pl-6 transition-opacity duration-500 motion-reduce:opacity-100! max-lg:motion-safe:[grid-area:1/1] lg:gap-2 lg:py-4",
+                    current ? "opacity-100" : "opacity-0 lg:opacity-60"
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute inset-y-0 left-0 w-0.5 bg-border transition-colors duration-500",
+                      i <= active && "bg-highlight"
+                    )}
+                  />
+                  <span className="font-mono text-[13px] text-highlight">
+                    {step.label}
+                  </span>
+                  <h3 className="text-2xl font-semibold">{step.title}</h3>
+                  <p className="text-base leading-[1.5] text-muted-foreground">
+                    {step.body}
+                  </p>
+                </li>
+              )
+            })}
+          </ol>
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX: scrollYProgress }}
+            className="h-0.5 origin-left bg-linear-to-r from-[#60A5FA] via-[#A855F7] to-[#F0ABFC] motion-reduce:hidden lg:hidden"
+          />
+        </div>
+      </div>
+    </section>
   )
 }
 

@@ -8,9 +8,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import "../globals.css"
 import { Analytics, CookieBanner } from "@/components/site/consent"
 import { Footer } from "@/components/site/footer"
+import { Intro, introScript } from "@/components/site/intro"
 import { JsonLd, siteGraph } from "@/components/site/json-ld"
 import { site } from "@/data/site"
-import { Intro, introScript } from "@/components/site/intro"
+import { LightMotes } from "@/components/site/light-motes"
 import { MotionProvider } from "@/components/site/motion"
 import { PointerEffects } from "@/components/site/pointer-effects"
 import { SmoothScroll } from "@/components/site/smooth-scroll"
@@ -33,10 +34,11 @@ const fontHeading = Bricolage_Grotesque({
   variable: "--font-bricolage",
 })
 
-// Preloaded too: the hero eyebrow is set in it, and a late swap re-wraps it
-// and pushes the hero down (layout shift)
+// Only small one-line labels use it, so it doesn't compete with the headline
+// and hero image for bandwidth
 const fontMono = Geist_Mono({
   subsets: ["latin"],
+  preload: false,
   variable: "--font-geist-mono",
 })
 
@@ -100,6 +102,10 @@ export default async function LocaleLayout({
           <MotionProvider>
             <SmoothScroll />
             <PointerEffects />
+            {/* Specks of light behind every page */}
+            <div aria-hidden="true" className="fixed inset-0 -z-10">
+              <LightMotes count={46} />
+            </div>
             {/* Page content cross-fades on navigation; the footer stays put */}
             <ViewTransition default="page">{children}</ViewTransition>
             <Footer />

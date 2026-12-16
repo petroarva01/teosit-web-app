@@ -11,15 +11,9 @@ import {
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
-import { isActive, navItems, type HeaderTone } from "./nav-items"
+import { isActive, navItems } from "./nav-items"
 
-function MainNav({
-  tone = "light",
-  className,
-}: {
-  tone?: HeaderTone
-  className?: string
-}) {
+function MainNav({ className }: { className?: string }) {
   const t = useTranslations("Header")
   const pathname = usePathname()
 
@@ -35,10 +29,7 @@ function MainNav({
               active={isActive(pathname, item.href)}
               render={<Link href={item.href} />}
               className={cn(
-                "rounded-none p-0 text-[15px] font-medium hover:bg-transparent focus:bg-transparent data-active:bg-transparent data-active:hover:bg-transparent data-active:focus:bg-transparent",
-                tone === "dark"
-                  ? "text-on-dark hover:text-on-dark-accent data-active:text-on-dark-accent"
-                  : "text-foreground hover:text-primary data-active:text-primary"
+                "rounded-none p-0 text-[15px] font-medium text-foreground hover:bg-transparent hover:text-highlight focus:bg-transparent data-active:bg-transparent data-active:text-highlight data-active:hover:bg-transparent data-active:focus:bg-transparent"
               )}
             >
               {t(item.key)}

@@ -1,12 +1,9 @@
 import type { StaticImageData } from "next/image"
 
-import amplitudeHero from "@/assets/projects/amplitude-hero.png"
 import amplitudeExpense from "@/assets/projects/amplitude-screen-expense.jpg"
 import amplitudeIncome from "@/assets/projects/amplitude-screen-income.jpg"
 import amplitudeLifestyle from "@/assets/projects/amplitude-screen-lifestyle.jpg"
 import amplitudeSpending from "@/assets/projects/amplitude-screen-spending.jpg"
-import bukirajBookingFlow from "@/assets/projects/bukiraj-booking-flow.png"
-import hortiumFeature from "@/assets/projects/hortium-feature.png"
 import bukirajService from "@/assets/projects/bukiraj-screen-service.png"
 import bukirajTeam from "@/assets/projects/bukiraj-screen-team.png"
 import bukirajTime from "@/assets/projects/bukiraj-screen-time.png"
@@ -14,12 +11,10 @@ import hortiumCalendar from "@/assets/projects/hortium-screen-calendar.png"
 import hortiumGarden from "@/assets/projects/hortium-screen-garden.png"
 import hortiumPlanner from "@/assets/projects/hortium-screen-planner.png"
 import hortiumToday from "@/assets/projects/hortium-screen-today.png"
-import kellionHeader from "@/assets/projects/kellion-header.png"
 import kellionCalendar from "@/assets/projects/kellion-screen-calendar.png"
 import kellionMap from "@/assets/projects/kellion-screen-map.png"
 import kellionPrayer from "@/assets/projects/kellion-screen-prayer.png"
 import kellionToday from "@/assets/projects/kellion-screen-today.png"
-import myrvFeature from "@/assets/projects/myrv-feature.png"
 import myrvMain from "@/assets/projects/myrv-screen-main.png"
 import myrvOffline from "@/assets/projects/myrv-screen-offline.png"
 import myrvSpot from "@/assets/projects/myrv-screen-spot.png"
@@ -33,23 +28,13 @@ type Localized<T = string> = Record<Locale, T>
 
 type LocalizedImage = { src: StaticImageData; alt: Localized }
 
-type HeroImage = LocalizedImage & {
-  /** CSS object-position for the crop; defaults to the top edge */
-  position?: string
-  /**
-   * "whole": finished composition, shown uncropped from tablet up
-   * "always-whole": also uncropped on phones (when no clean crop exists)
-   */
-  fit?: "cover" | "whole" | "always-whole"
-}
-
 export type CaseStudy = {
-  slug: ProjectSlug
+  slug: Exclude<ProjectSlug, "check-solar">
   eyebrow: Localized
   title: Localized
   lead: Localized
-  /** Wide image under the intro, cropped to fit */
-  hero: HeroImage
+  /** Describes the 3D devices under the intro */
+  heroAlt: Localized
   /** Client work shows the client, own products show the domain instead */
   facts: {
     client?: Localized
@@ -89,12 +74,9 @@ export const caseStudies: CaseStudy[] = [
       en: "How we built and lead the React Native team behind a personal finance app for the German market — live on the App Store and Google Play.",
       sr: "Kako smo napravili i vodimo React Native tim iza aplikacije za lične finansije za nemačko tržište — žive na App Store-u i Google Play-u.",
     },
-    hero: {
-      src: amplitudeHero,
-      alt: {
-        en: "Amplitude app: income, dashboard and expense screens",
-        sr: "Amplitude: ekrani prihoda, pregleda stanja i troškova",
-      },
+    heroAlt: {
+      en: "Amplitude on three phones: lifestyle budget, income and expenses",
+      sr: "Amplitude na tri telefona: lifestyle budžet, prihodi i troškovi",
     },
     facts: {
       client: { en: "Amplitude Holding GmbH", sr: "Amplitude Holding GmbH" },
@@ -235,12 +217,9 @@ export const caseStudies: CaseStudy[] = [
       en: "How we designed and built a booking SaaS for hair, beauty and wellness salons in Serbia — live, with paid plans.",
       sr: "Kako smo dizajnirali i napravili SaaS za zakazivanje za frizerske, kozmetičke i wellness salone u Srbiji — živ, sa plaćenim paketima.",
     },
-    hero: {
-      src: bukirajBookingFlow,
-      alt: {
-        en: "Bukiraj booking flow: choose a service, a team member and a time",
-        sr: "Bukiraj zakazivanje: izbor usluge, člana tima i termina",
-      },
+    heroAlt: {
+      en: "Bukiraj website on a laptop and a phone",
+      sr: "Bukiraj sajt na laptopu i telefonu",
     },
     facts: {
       domain: { en: "Beauty & wellness", sr: "Lepota i wellness" },
@@ -372,13 +351,9 @@ export const caseStudies: CaseStudy[] = [
       en: "How we built a camper app for 40 countries — campsites, water and dump stations on one map, tank levels without sensors and maps that work without signal.",
       sr: "Kako smo napravili aplikaciju za kampere u 40 zemalja — kampovi, voda i dump stanice na jednoj mapi, rezervoari bez senzora i mape koje rade bez signala.",
     },
-    hero: {
-      src: myrvFeature,
-      alt: {
-        en: "My RV: campsites, parking, water and dump stations, tank tracking and trip planning",
-        sr: "My RV: kampovi, parking, voda i dump stanice, praćenje rezervoara i planiranje ture",
-      },
-      fit: "always-whole",
+    heroAlt: {
+      en: "My RV on three phones: map of campsites, vehicle tanks and campsite details",
+      sr: "My RV na tri telefona: mapa kampova, rezervoari vozila i detalji kampa",
     },
     facts: {
       domain: { en: "Travel · Motorhomes", sr: "Putovanja · Kamperi" },
@@ -520,15 +495,9 @@ export const caseStudies: CaseStudy[] = [
       en: "How we built a free, ad-free Orthodox app in six languages that works without an internet connection.",
       sr: "Kako smo napravili besplatnu pravoslavnu aplikaciju bez reklama, na šest jezika, koja radi bez interneta.",
     },
-    hero: {
-      src: kellionHeader,
-      alt: {
-        en: "Kellion: Orthodox calendar, prayers and churches — calendar, today and prayer screens",
-        sr: "Kellion: pravoslavni kalendar, molitve i crkve — ekrani kalendara, današnjeg dana i molitve",
-      },
-      // Phones sit on the right; keep them in view when narrow screens crop the sides
-      position: "80% 0%",
-      fit: "whole",
+    heroAlt: {
+      en: "Kellion on three phones: saint of the day, church calendar and a prayer",
+      sr: "Kellion na tri telefona: svetac dana, crkveni kalendar i molitva",
     },
     facts: {
       domain: { en: "Faith & spirituality", sr: "Vera i duhovnost" },
@@ -670,13 +639,9 @@ export const caseStudies: CaseStudy[] = [
       en: "How we built an offline garden companion in seven languages — sowing calendar, bed planner and reminders that check the weather first.",
       sr: "Kako smo napravili pomoćnika za baštu na sedam jezika koji radi bez interneta — kalendar setve, planer leja i podsetnici koji prvo provere vremensku prognozu.",
     },
-    hero: {
-      src: hortiumFeature,
-      alt: {
-        en: "Hortium: garden calendar, planner and reminders for your plot",
-        sr: "Hortium: kalendar bašte, planer i podsetnici za vašu baštu",
-      },
-      fit: "always-whole",
+    heroAlt: {
+      en: "Hortium on three phones: garden today, sowing calendar and plant progress",
+      sr: "Hortium na tri telefona: bašta danas, kalendar setve i napredak biljaka",
     },
     facts: {
       domain: { en: "Gardening", sr: "Baštovanstvo" },

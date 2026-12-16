@@ -59,8 +59,8 @@ function FeaturedPostCard({
     >
       <PostCover post={post} />
       <div className="flex flex-col gap-4">
-        <span className="font-mono text-[13px] text-primary">{meta}</span>
-        <h2 className="text-[clamp(28px,3vw,40px)] leading-[1.08] font-bold tracking-[-0.025em] transition-colors group-hover:text-primary">
+        <span className="font-mono text-[13px] text-highlight">{meta}</span>
+        <h2 className="text-[clamp(28px,3vw,40px)] leading-[1.08] font-bold tracking-[-0.025em] transition-colors group-hover:text-highlight">
           {title}
         </h2>
         <p className="text-[17px] leading-[1.6] text-muted-foreground">
@@ -87,7 +87,7 @@ function PostCard({
       <span className="font-mono text-[13px] text-muted-foreground">
         {meta}
       </span>
-      <h2 className="text-2xl leading-[1.2] font-semibold tracking-[-0.02em] transition-colors group-hover:text-primary">
+      <h2 className="text-2xl leading-[1.2] font-semibold tracking-[-0.02em] transition-colors group-hover:text-highlight">
         {title}
       </h2>
     </Link>

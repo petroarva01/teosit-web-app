@@ -54,7 +54,7 @@ export const posts: Post[] = [
       en: "A sowing and harvest calendar for your location, 150 plants, a square-by-square bed planner, watering reminders that skip rainy days and frost alerts. No account, works offline.",
       sr: "Kalendar setve i berbe za vašu lokaciju, 150 biljaka, planer leja kvadrat po kvadrat, podsetnici za zalivanje koji preskaču kišne dane i upozorenja na mraz. Bez naloga, radi bez interneta.",
     },
-    cover: { bg: "#DCEFE0", fg: "#1F5A2E" },
+    cover: { bg: "#1F5A2E", fg: "#DCEFE0" },
   },
   {
     slug: "react-native-or-native",
@@ -84,7 +84,7 @@ export const posts: Post[] = [
       en: "Translating the buttons was the easy part. Dates, two Serbian scripts, missing content and a calendar that changes with the language were not.",
       sr: "Prevod dugmića je bio lakši deo. Datumi, dva srpska pisma, sadržaj koji nedostaje i kalendar koji se menja sa jezikom — nisu.",
     },
-    cover: { bg: "#F6DEDC", fg: "#6E2620" },
+    cover: { bg: "#6E2620", fg: "#F6DEDC" },
   },
   {
     slug: "hortium-offline-first-expo",
@@ -99,7 +99,7 @@ export const posts: Post[] = [
       en: "No sign-up, no server, no tracking — and it works in the garden with no signal. A prebuilt SQLite database, small persisted stores and a network that's optional.",
       sr: "Bez registracije, bez servera, bez praćenja — i radi u bašti bez signala. Unapred napravljena SQLite baza, mali sačuvani storeovi i mreža koja je opciona.",
     },
-    cover: { bg: "#DCEFE0", fg: "#1F5A2E" },
+    cover: { bg: "#1F5A2E", fg: "#DCEFE0" },
   },
   {
     slug: "mvp-cost",
@@ -114,7 +114,7 @@ export const posts: Post[] = [
       en: "Not a single number, but how the price is built: the phases, the features that quietly double a budget, the costs after launch and how to get a quote you can trust.",
       sr: "Ne jedan broj, nego kako se cena gradi: faze, funkcije koje tiho udvostruče budžet, troškovi posle lansiranja i kako dobiti ponudu kojoj možete verovati.",
     },
-    cover: { bg: "#EEE8FD", fg: "#4C22B8" },
+    cover: { bg: "#4C22B8", fg: "#EEE8FD" },
   },
   {
     slug: "ai-assistant-in-existing-app",
@@ -129,7 +129,7 @@ export const posts: Post[] = [
       en: "You don't need to rebuild your product to add AI. Start with one narrow job, keep the model behind your own API, and measure before you expand.",
       sr: "Ne morate da pravite proizvod iz početka da biste dodali AI. Počnite od jednog uskog zadatka, držite model iza sopstvenog API-ja i merite pre nego što proširite.",
     },
-    cover: { bg: "#FFE9C7", fg: "#6B4A12" },
+    cover: { bg: "#6B4A12", fg: "#FFE9C7" },
   },
   {
     slug: "app-store-review-first-time",
@@ -144,7 +144,7 @@ export const posts: Post[] = [
       en: "Most rejections come from the same short list: no demo account, privacy answers that don't match, vague permission texts, a forgotten placeholder. Here's the checklist we use.",
       sr: "Većina odbijanja dolazi sa iste kratke liste: nema demo naloga, odgovori o privatnosti se ne poklapaju, nejasni tekstovi za dozvole, zaboravljen placeholder. Evo liste koju koristimo.",
     },
-    cover: { bg: "#E7E3F6", fg: "#55526E" },
+    cover: { bg: "#55526E", fg: "#E7E3F6" },
   },
 ]
 

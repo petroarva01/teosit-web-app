@@ -11,7 +11,7 @@ import { ogImage, pageMetadata } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 const linkClass =
-  "text-primary underline underline-offset-4 transition-colors hover:text-primary-hover"
+  "text-highlight underline underline-offset-4 transition-colors hover:text-accent-foreground"
 
 export async function generateMetadata({
   params,

@@ -13,7 +13,7 @@ type Screen = NonNullable<CaseStudy["screens"]>[number]
 function PhoneScreen({ screen, locale }: { screen: Screen; locale: Locale }) {
   return (
     <RevealItem className="flex justify-center rounded-[28px] bg-accent px-[12%] pt-[14%] pb-[10%]">
-      <div className="w-full overflow-hidden rounded-[clamp(18px,3vw,30px)] border-[clamp(4px,0.6vw,7px)] border-foreground bg-card shadow-[0_24px_40px_-24px_rgba(27,25,54,0.45)]">
+      <div className="w-full overflow-hidden rounded-[clamp(18px,3vw,30px)] border-[clamp(4px,0.6vw,7px)] border-black bg-card shadow-[0_24px_40px_-24px_rgba(27,25,54,0.45)]">
         <Image
           src={screen.src}
           alt={screen.alt[locale]}

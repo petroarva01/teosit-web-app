@@ -12,12 +12,13 @@ import {
 const MAX_TILT = 6 // degrees
 const interactive = "a, button, [role='button'], label, summary, [data-cursor]"
 
-type CursorState = "default" | "hover" | "view"
+type CursorState = "default" | "hover" | "view" | "drag"
 
 /**
  * One listener for every pointer effect on the site (desktop mice only):
  * - a dot plus a trailing halo of light that follows the cursor
  * - `data-spotlight` elements get --mx/--my for a glow under the cursor
+ * - `data-cursor="view" | "drag"` turns the halo into a labelled circle
  * - `data-tilt` elements get --rx/--ry to lean toward the cursor
  * Server components opt in with a data attribute, no client wrapper needed.
  */
@@ -93,8 +94,9 @@ function PointerEffects() {
       }
 
       const hit = target?.closest<HTMLElement>(interactive)
+      const kind = hit?.dataset.cursor
       setState(
-        hit?.dataset.cursor === "view" ? "view" : hit ? "hover" : "default"
+        kind === "view" || kind === "drag" ? kind : hit ? "hover" : "default"
       )
     }
 
@@ -117,7 +119,8 @@ function PointerEffects() {
 
   if (!enabled) return null
 
-  const haloSize = state === "view" ? 96 : state === "hover" ? 64 : 36
+  const labelled = state === "view" || state === "drag"
+  const haloSize = labelled ? 96 : state === "hover" ? 64 : 36
 
   return (
     <div
@@ -134,28 +137,28 @@ function PointerEffects() {
       >
         <span
           className={
-            state === "view"
+            labelled
               ? "absolute inset-0 rounded-full bg-primary/90 shadow-[0_0_40px_rgb(168_85_247/0.6)] transition-colors duration-300"
-              : "absolute inset-0 rounded-full border border-primary/40 bg-[radial-gradient(closest-side,rgb(240_171_252/0.35),rgb(168_85_247/0.12)_60%,transparent)] transition-colors duration-300"
+              : "absolute inset-0 rounded-full border border-highlight/50 bg-[radial-gradient(closest-side,rgb(240_171_252/0.35),rgb(168_85_247/0.12)_60%,transparent)] transition-colors duration-300"
           }
         />
         <AnimatePresence>
-          {state === "view" && (
+          {labelled && (
             <motion.span
-              key="arrow"
+              key={state}
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.6 }}
               className="relative text-xl font-semibold text-white"
             >
-              ↗
+              {state === "view" ? "↗" : "↔"}
             </motion.span>
           )}
         </AnimatePresence>
       </motion.div>
       {/* Precise dot */}
       <motion.div
-        className="absolute top-0 left-0 size-1.5 rounded-full bg-primary"
+        className="absolute top-0 left-0 size-1.5 rounded-full bg-highlight"
         style={{ x, y, translateX: "-50%", translateY: "-50%" }}
         animate={{ scale: state === "default" ? 1 : 0 }}
       />

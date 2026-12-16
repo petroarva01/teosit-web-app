@@ -45,58 +45,50 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "Softverski studio · Novi Sad",
-      "title": "Mobilne aplikacije i web proizvodi — pravi ih onaj s kim pričate.",
-      "lead": "TEOS IT dizajnira, razvija i objavljuje React Native aplikacije, web platforme i AI funkcionalnosti — od prve skice do App Store-a. Bez posrednika i prepričavanja.",
+      "word": "Aplikacije",
+      "left": "od skice",
+      "right": "do korisnika.",
+      "lead": "Dizajniramo, razvijamo i objavljujemo mobilne aplikacije, web platforme i AI rešenja za firme iz Nemačke, Švajcarske i Srbije.",
       "primary": "Besplatan poziv od 30 min",
-      "secondary": "Pogledajte projekte"
+      "phoneAlt": "Aplikacija za finansije Amplitude na telefonu",
+      "tags": {
+        "apps": "iOS · Android · Web · AI",
+        "markets": "Nemačka · Švajcarska · Srbija",
+        "location": "Novi Sad, CET"
+      }
     },
-    "stack": {
-      "label": "Tehnologije",
-      "ariaLabel": "Tehnologije"
+    "proof": {
+      "label": "Trenutno u upotrebi"
+    },
+    "work": {
+      "eyebrow": "01 — Rezultati",
+      "title": "Objavljeno, živo i u upotrebi.",
+      "link": "Svi projekti",
+      "listLabel": "Projekti u ovoj sekciji",
+      "readCaseStudy": "Pročitajte studiju slučaja"
     },
     "services": {
-      "eyebrow": "01 — Usluge",
+      "eyebrow": "02 — Usluge",
       "title": "Jedan tim za aplikaciju, sajt i sve iza njih.",
       "link": "Sve usluge",
       "items": {
         "mobile": {
-          "label": "Mobile",
           "title": "Mobilne aplikacije",
           "body": "iOS i Android iz jednog React Native koda. Objava na prodavnicama, plaćanja i notifikacije su uključeni."
         },
         "web": {
-          "label": "Web",
           "title": "Web razvoj",
           "body": "Brzi sajtovi, dashboard-i i SaaS platforme na Next.js-u i React-u — spremni za Google i za rast."
         },
-        "backend": {
-          "label": "Backend",
-          "title": "Backend i API",
-          "body": "Baze, autentifikacija i API na Node.js-u, Supabase-u i Postgres-u. Bezbedno i spremno za pravi saobraćaj."
-        },
         "ai": {
-          "label": "AI",
           "title": "AI razvoj",
           "body": "LLM funkcionalnosti, asistenti i automatizacije u vašem proizvodu — korisne i merljive, ne samo demo."
         },
-        "design": {
-          "label": "Dizajn",
-          "title": "UI/UX dizajn",
-          "body": "Tokovi, ekrani i dizajn sistemi u Figmi, provereni pre nego što krene programiranje."
-        },
         "outsourcing": {
-          "label": "Tim",
           "title": "Outsourcing",
           "body": "Iskusni React Native i web inženjeri koji ulaze u vaš tim, vaše sastanke i vaš način rada."
         }
       }
-    },
-    "work": {
-      "eyebrow": "02 — Izdvojeni projekti",
-      "title": "Objavljeno, živo i u upotrebi.",
-      "link": "Svi projekti",
-      "index": "Svi projekti redom"
     },
     "process": {
       "eyebrow": "03 — Kako radimo",
@@ -138,9 +130,13 @@
       "ariaLabel": "Utisci klijenata"
     },
     "cta": {
+      "eyebrow": "05 — Kontakt",
       "title": "Imate ideju za aplikaciju ili proizvod?",
       "body": "Recite nam gde ste sada. Na besplatnom pozivu od 30 minuta iskreno ćemo vam reći koliko traje, koliko košta i koja tehnologija ima smisla.",
       "button": "Zakaži besplatan poziv"
+    },
+    "stack": {
+      "ariaLabel": "Tehnologije"
     },
     "marquee": "Hajde da napravimo nešto dobro"
   },
@@ -359,7 +355,7 @@
         },
         "clients": {
           "label": "Klijenti iz",
-          "value": "Nemačke, Švajcarske, Srbije"
+          "value": "Nemačke, Švajcarske, Slovenije, Srbije"
         },
         "languages": {
           "label": "Jezici",

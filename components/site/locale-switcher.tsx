@@ -9,18 +9,10 @@ import { Link, usePathname } from "@/i18n/navigation"
 import { routing } from "@/i18n/routing"
 import { cn } from "@/lib/utils"
 
-import type { HeaderTone } from "./nav-items"
-
 type Href = React.ComponentProps<typeof Link>["href"]
 
 /** EN / SR pill switch that keeps the visitor on the same page. */
-function LocaleSwitcher({
-  tone = "light",
-  className,
-}: {
-  tone?: HeaderTone
-  className?: string
-}) {
+function LocaleSwitcher({ className }: { className?: string }) {
   const t = useTranslations("Header")
   const locale = useLocale()
   const pathname = usePathname()
@@ -32,8 +24,7 @@ function LocaleSwitcher({
       spacing={0.5}
       aria-label={t("language")}
       className={cn(
-        "rounded-full border p-[3px] font-mono text-xs",
-        tone === "dark" ? "border-dark-input" : "border-input",
+        "rounded-full border border-input p-[3px] font-mono text-xs",
         className
       )}
     >
@@ -51,10 +42,7 @@ function LocaleSwitcher({
             />
           }
           className={cn(
-            "h-auto min-w-0 rounded-full px-2.5 py-1.5 text-xs font-medium uppercase hover:bg-transparent",
-            tone === "dark"
-              ? "text-on-dark-subtle hover:text-on-dark aria-pressed:bg-on-dark aria-pressed:text-foreground data-pressed:bg-on-dark data-pressed:text-foreground"
-              : "text-muted-foreground hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-on-dark data-pressed:bg-foreground data-pressed:text-on-dark"
+            "h-auto min-w-0 rounded-full px-2.5 py-1.5 text-xs font-medium text-muted-foreground uppercase hover:bg-transparent hover:text-foreground aria-pressed:bg-foreground aria-pressed:text-background data-pressed:bg-foreground data-pressed:text-background"
           )}
         >
           {l}

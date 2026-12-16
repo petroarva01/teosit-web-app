@@ -1,6 +1,5 @@
 import { ViewTransition } from "react"
 import type { Metadata } from "next"
-import Image from "next/image"
 import { notFound } from "next/navigation"
 import { hasLocale } from "next-intl"
 import { getTranslations, setRequestLocale } from "next-intl/server"
@@ -10,6 +9,8 @@ import { Header } from "@/components/site/header"
 import { breadcrumbs, JsonLd } from "@/components/site/json-ld"
 import { GodRays } from "@/components/site/light"
 import { LightMotes } from "@/components/site/light-motes"
+import { Object3D } from "@/components/site/object-3d"
+import { ObjectStill } from "@/components/site/object-still"
 import {
   projectColors,
   projectHref,
@@ -84,10 +85,10 @@ export default async function CaseStudyPage({
           },
         ])}
       />
-      <div className="relative isolate overflow-hidden bg-foreground text-on-dark">
+      <Header />
+      <div className="relative isolate overflow-hidden border-b bg-card text-on-dark">
         <GodRays variant="band" className="-z-1" />
         <LightMotes palette="white" count={34} className="-z-1" />
-        <Header tone="dark" />
         <section className={cn(container, "flex flex-col gap-7 pt-[72px]")}>
           <Link
             href="/work"
@@ -113,33 +114,20 @@ export default async function CaseStudyPage({
             share="morph"
             default="none"
           >
-            <div
-              className={cn(
-                "relative mt-8 h-[clamp(280px,40vw,560px)] overflow-hidden rounded-t-[28px] bg-dark-raised",
-                // A finished composition is shown whole from tablet up, cropped only on phones
-                study.hero.fit === "whole" &&
-                  "md:aspect-(--hero-ratio) md:h-auto",
-                study.hero.fit === "always-whole" &&
-                  "aspect-(--hero-ratio) h-auto"
-              )}
-              style={
-                {
-                  "--hero-ratio": `${study.hero.src.width} / ${study.hero.src.height}`,
-                } as React.CSSProperties
-              }
+            <Object3D
+              object={`${study.slug}-wide`}
+              desktopOnly
+              className="mt-8 h-[clamp(280px,44vw,580px)] overflow-hidden rounded-t-[28px] bg-[radial-gradient(110%_100%_at_50%_15%,#33246f,#130d2b)]"
+              handleClassName="max-w-[70%]"
             >
-              <Image
-                src={study.hero.src}
-                alt={study.hero.alt[locale]}
-                fill
-                loading="eager"
-                fetchPriority="high"
-                placeholder="blur"
+              <ObjectStill
+                name={`${study.slug}-wide`}
+                alt={study.heroAlt[locale]}
                 sizes="(min-width: 1240px) 1176px, 100vw"
-                className="object-cover"
-                style={{ objectPosition: study.hero.position ?? "50% 0%" }}
+                priority
+                className="p-[5%] lg:p-[4%]"
               />
-            </div>
+            </Object3D>
           </ViewTransition>
         </section>
       </div>
@@ -200,7 +188,7 @@ export default async function CaseStudyPage({
                 key={step.title.en}
                 className="grid grid-cols-[48px_1fr] gap-3 border-t border-input py-5 last:border-b"
               >
-                <span className="pt-1 font-mono text-[13px] text-primary">
+                <span className="pt-1 font-mono text-[13px] text-highlight">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="flex flex-col gap-1.5">
@@ -231,7 +219,7 @@ export default async function CaseStudyPage({
             <div className="grid gap-8 sm:grid-cols-3">
               {study.results.map((result) => (
                 <div key={result.label.en} className="flex flex-col gap-2">
-                  <span className="font-heading text-[56px] leading-none font-bold tracking-[-0.03em] text-primary">
+                  <span className="font-heading text-[56px] leading-none font-bold tracking-[-0.03em] text-highlight">
                     {result.value[locale]}
                   </span>
                   <span className="text-base text-muted-foreground">

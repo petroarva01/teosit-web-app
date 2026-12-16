@@ -45,7 +45,7 @@ async function Footer() {
   const t = await getTranslations("Footer")
 
   return (
-    <footer className="mt-auto bg-foreground text-on-dark">
+    <footer className="mt-auto border-t bg-card text-on-dark">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-14 px-4 pt-[72px] pb-9 sm:px-8">
         <div className="flex flex-wrap justify-between gap-12">
           <div className="flex max-w-[340px] flex-[1_1_260px] flex-col items-start gap-5">
@@ -103,7 +103,7 @@ async function Footer() {
             </FooterColumn>
           </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-dark-border pt-6 text-sm text-on-dark-label">
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-border pt-6 text-sm text-on-dark-label">
           <span>
             {t("legal", {
               year: new Date().getFullYear(),

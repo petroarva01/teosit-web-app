@@ -95,13 +95,13 @@ export default async function AboutPage({
               href={site.founder.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary transition-colors hover:text-accent-foreground"
+              className="text-highlight transition-colors hover:text-accent-foreground"
             >
               LinkedIn <span aria-hidden="true">↗</span>
             </a>
             <a
               href={`mailto:${site.email}`}
-              className="text-primary transition-colors hover:text-accent-foreground"
+              className="text-highlight transition-colors hover:text-accent-foreground"
             >
               {site.email}
             </a>

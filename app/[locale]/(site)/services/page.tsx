@@ -110,7 +110,7 @@ export default async function ServicesPage({
             className="grid scroll-mt-24 gap-x-16 gap-y-6 border-t border-input py-12 last:border-b lg:grid-cols-2"
           >
             <div className="flex flex-col gap-3">
-              <span className="font-mono text-[13px] text-primary">
+              <span className="font-mono text-[13px] text-highlight">
                 {t(`items.${key}.label`)}
               </span>
               <h2 className="text-[40px] leading-[1.05] font-bold tracking-[-0.03em]">
@@ -151,7 +151,7 @@ export default async function ServicesPage({
                   className={cn(
                     "h-full gap-3.5 rounded-3xl p-8 ring-0",
                     featured
-                      ? "bg-foreground text-on-dark"
+                      ? "border border-highlight/50 bg-secondary text-on-dark"
                       : "border bg-card text-foreground"
                   )}
                 >

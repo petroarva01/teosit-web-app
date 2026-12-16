@@ -69,33 +69,6 @@ function RevealItem({
   )
 }
 
-/** Gentle infinite bob used by the hero project cards. */
-function Float({
-  duration,
-  delay = 0,
-  tilt = 0,
-  className,
-  children,
-}: {
-  duration: number
-  delay?: number
-  tilt?: number
-  className?: string
-  children: React.ReactNode
-}) {
-  return (
-    <motion.div
-      className={className}
-      style={{ rotate: tilt }}
-      animate={{ y: [0, -14, 0] }}
-      // A negative delay starts the loop partway through, so the cards drift out of sync
-      transition={{ duration, delay, repeat: Infinity, ease: "easeInOut" }}
-    >
-      {children}
-    </motion.div>
-  )
-}
-
 /**
  * Moves its children against the scroll while they cross the viewport.
  * `speed` is the total travel in px: positive drifts up, negative down.
@@ -181,4 +154,4 @@ function wrap(min: number, max: number, v: number) {
   return ((((v - min) % range) + range) % range) + min
 }
 
-export { MotionProvider, Reveal, RevealItem, Float, Parallax, VelocityMarquee }
+export { MotionProvider, Reveal, RevealItem, Parallax, VelocityMarquee }

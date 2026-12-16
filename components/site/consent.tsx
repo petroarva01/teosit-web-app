@@ -189,7 +189,7 @@ function CookieBanner() {
             link: (chunks) => (
               <Link
                 href="/privacy"
-                className="text-primary underline underline-offset-2"
+                className="text-highlight underline underline-offset-2"
               >
                 {chunks}
               </Link>

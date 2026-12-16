@@ -16,15 +16,9 @@ import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 import { LocaleSwitcher } from "./locale-switcher"
-import { isActive, navItems, type HeaderTone } from "./nav-items"
+import { isActive, navItems } from "./nav-items"
 
-function MobileNav({
-  tone = "light",
-  className,
-}: {
-  tone?: HeaderTone
-  className?: string
-}) {
+function MobileNav({ className }: { className?: string }) {
   const t = useTranslations("Header")
   const pathname = usePathname()
   const [open, setOpen] = React.useState(false)
@@ -36,12 +30,7 @@ function MobileNav({
           <Button
             variant="outline"
             size="icon-lg"
-            className={cn(
-              "size-11 rounded-full bg-transparent",
-              tone === "dark" &&
-                "border-dark-input text-on-dark hover:bg-dark-raised hover:text-on-dark",
-              className
-            )}
+            className={cn("size-11 rounded-full bg-transparent", className)}
           />
         }
       >
@@ -63,7 +52,7 @@ function MobileNav({
                   }
                 />
               }
-              className="font-heading text-2xl font-semibold tracking-tight text-foreground hover:text-primary aria-[current=page]:text-primary"
+              className="font-heading text-2xl font-semibold tracking-tight text-foreground hover:text-highlight aria-[current=page]:text-highlight"
             >
               {t(item.key)}
             </SheetClose>

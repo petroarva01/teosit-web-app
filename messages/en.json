@@ -45,58 +45,50 @@
   },
   "Home": {
     "hero": {
-      "eyebrow": "Software studio · Novi Sad, Serbia",
-      "title": "Mobile apps and web products, built by the people you talk to.",
-      "lead": "TEOS IT designs, builds and launches React Native apps, web platforms and AI features — from the first sketch to the App Store. No account managers, no hand-offs.",
+      "word": "Apps",
+      "left": "from sketch",
+      "right": "to store.",
+      "lead": "We design, build and launch mobile apps, web platforms and AI features for companies in Germany, Switzerland and Serbia.",
       "primary": "Book a free 30-min call",
-      "secondary": "See our work"
+      "phoneAlt": "The Amplitude finance app on a phone",
+      "tags": {
+        "apps": "iOS · Android · Web · AI",
+        "markets": "Germany · Switzerland · Serbia",
+        "location": "Novi Sad, CET"
+      }
     },
-    "stack": {
-      "label": "Our stack",
-      "ariaLabel": "What we work with"
+    "proof": {
+      "label": "Live right now"
+    },
+    "work": {
+      "eyebrow": "01 — Results",
+      "title": "Shipped, live and used.",
+      "link": "All projects",
+      "listLabel": "Projects in this section",
+      "readCaseStudy": "Read the case study"
     },
     "services": {
-      "eyebrow": "01 — Services",
+      "eyebrow": "02 — Services",
       "title": "One team for the app, the web and everything behind them.",
       "link": "All services",
       "items": {
         "mobile": {
-          "label": "Mobile",
           "title": "Mobile apps",
           "body": "iOS and Android from one React Native codebase. We handle the store release, payments and push notifications too."
         },
         "web": {
-          "label": "Web",
           "title": "Web development",
           "body": "Fast websites, dashboards and SaaS platforms on Next.js and React — built to rank and easy to grow."
         },
-        "backend": {
-          "label": "Backend",
-          "title": "Backend & APIs",
-          "body": "Databases, auth and APIs on Node.js, Supabase and Postgres. Secure by default, ready for real traffic."
-        },
         "ai": {
-          "label": "AI",
           "title": "AI development",
           "body": "LLM features, assistants and automations built into your product — useful, measurable, not a demo."
         },
-        "design": {
-          "label": "Design",
-          "title": "UI/UX design",
-          "body": "User flows, interfaces and design systems in Figma, tested before a line of code is written."
-        },
         "outsourcing": {
-          "label": "Team",
           "title": "Outsourcing",
           "body": "Senior React Native and web engineers who join your team, your stand-ups and your workflow."
         }
       }
-    },
-    "work": {
-      "eyebrow": "02 — Selected work",
-      "title": "Shipped, live and used.",
-      "link": "All case studies",
-      "index": "Full index"
     },
     "process": {
       "eyebrow": "03 — How we work",
@@ -138,9 +130,13 @@
       "ariaLabel": "Client feedback"
     },
     "cta": {
+      "eyebrow": "05 — Contact",
       "title": "Have an app or product in mind?",
       "body": "Tell us where you are. In a free 30-minute call we’ll tell you honestly what it takes — time, cost and the best stack for it.",
       "button": "Book a free call"
+    },
+    "stack": {
+      "ariaLabel": "What we work with"
     },
     "marquee": "Let’s build something good"
   },
@@ -359,7 +355,7 @@
         },
         "clients": {
           "label": "Clients in",
-          "value": "Germany, Switzerland, Serbia"
+          "value": "Germany, Switzerland, Slovenia, Serbia"
         },
         "languages": {
           "label": "Languages",

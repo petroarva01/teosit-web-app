@@ -71,7 +71,7 @@ export default function NotFound() {
                 <li key={key}>
                   <Link
                     href={href}
-                    className="text-primary underline-offset-4 hover:underline"
+                    className="text-highlight underline-offset-4 hover:underline"
                   >
                     {t(`links.${key}`)}
                   </Link>

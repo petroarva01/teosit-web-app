@@ -63,7 +63,7 @@ function BlogFilter({
               <ToggleGroupItem
                 key={f}
                 value={f}
-                className="h-auto min-h-11 rounded-full border border-input px-4 text-sm font-medium text-foreground hover:border-foreground hover:bg-transparent aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-on-dark"
+                className="h-auto min-h-11 rounded-full border border-input px-4 text-sm font-medium text-foreground hover:border-foreground hover:bg-transparent aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
               >
                 {labels[f]}
               </ToggleGroupItem>
