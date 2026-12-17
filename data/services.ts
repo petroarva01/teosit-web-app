@@ -38,6 +38,22 @@ export type Service = {
   content: Partial<Record<Locale, ServiceContent>>
 }
 
+/** Answers that are the same on every page they appear on */
+const commonFaq = {
+  usHours: {
+    q: "Can you work with clients in the US?",
+    a: "Yes. We are in the CET time zone and can be available for calls until 20:00, which is usually 2 pm in New York and 11 am in San Francisco. The rest we handle in writing, so you start your day with an update.",
+  },
+  invoicing: {
+    q: "In which currency do you invoice?",
+    a: "In euros or US dollars, whichever suits you. We agree on it before the project starts.",
+  },
+  nda: {
+    q: "Will you sign an NDA before we share details?",
+    a: "Yes. Send us yours and we will read it before the detailed conversation. The first call works without one, because we only need the general idea.",
+  },
+}
+
 export const services: Service[] = [
   {
     slug: "react-native-app-development",
@@ -143,6 +159,9 @@ export const services: Service[] = [
             q: "Will it feel like a native app?",
             a: "Yes. React Native renders real native components, not a website in a wrapper. For the rare screen that needs more, we can add a module in Swift or Kotlin.",
           },
+          commonFaq.usHours,
+          commonFaq.invoicing,
+          commonFaq.nda,
           {
             q: "Who owns the code and the store accounts?",
             a: "You do, from day one. The code, the designs and the Apple and Google accounts are yours.",
@@ -254,6 +273,7 @@ export const services: Service[] = [
             q: "Can you lead our own mobile developers?",
             a: "Yes. On Amplitude we set the architecture and coding standards, review every pull request and mentor the developers.",
           },
+          commonFaq.nda,
           {
             q: "Who owns the code?",
             a: "You do, from day one: code, designs and store accounts.",
@@ -435,7 +455,7 @@ export const services: Service[] = [
             },
             {
               title: "Month by month",
-              body: "A monthly engagement that you can cancel with notice, or grow when there is more to do.",
+              body: "A monthly engagement that you can cancel with one month's notice, or grow when there is more to do.",
             },
           ],
         },
@@ -457,14 +477,20 @@ export const services: Service[] = [
             q: "Where are your developers?",
             a: "We are based in Novi Sad, Serbia, in the CET time zone. That is the same working day as Germany, Switzerland, the Netherlands and Belgium, and one hour ahead of the UK.",
           },
+          commonFaq.usHours,
           {
             q: "Which tools do you work with?",
             a: "Yours. We are used to Jira, GitHub, Slack and Microsoft Teams, and to working in Scrum.",
           },
           {
+            q: "How do we end the engagement?",
+            a: "With one month's notice. We use that month to finish open work and hand over to your team.",
+          },
+          {
             q: "What does it cost?",
             a: "It is a monthly engagement. The price depends on the role and the hours, and you get an offer after the first call.",
           },
+          commonFaq.invoicing,
           {
             q: "Who owns the code?",
             a: "You do. Everything is written in your repository, under your accounts.",
@@ -576,6 +602,8 @@ export const services: Service[] = [
             q: "Can you continue an existing web app?",
             a: "Yes, if it is built with React or Next.js. We start with a short code audit, then fix what is urgent and plan the rest.",
           },
+          commonFaq.usHours,
+          commonFaq.invoicing,
           {
             q: "Who owns the code and the hosting?",
             a: "You do. The repository, the domain, the database and the hosting account are yours.",
@@ -675,6 +703,7 @@ export const services: Service[] = [
             q: "How long does the first feature take?",
             a: "For an app with a working backend, typically weeks, not months. The slowest part is usually deciding exactly what the feature should do.",
           },
+          commonFaq.nda,
           {
             q: "What happens with our data?",
             a: "We agree that before we start: which data may leave your systems, which provider gets it and what must never be sent.",
