@@ -137,8 +137,7 @@
     },
     "stack": {
       "ariaLabel": "What we work with"
-    },
-    "marquee": "Let’s build something good"
+    }
   },
   "ServicePage": {
     "allServices": "All services",

@@ -1,7 +1,5 @@
 import { Button } from "@/components/ui/button"
 import { GodRays } from "@/components/site/light"
-import { LightMotes } from "@/components/site/light-motes"
-import { Magnetic } from "@/components/site/magnetic"
 import { SplitText } from "@/components/site/split-text"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
@@ -68,26 +66,8 @@ function Eyebrow({ className, ...props }: React.ComponentProps<"span">) {
 const sectionTitleClass =
   "text-[clamp(34px,4vw,52px)] leading-[1.05] font-bold tracking-[-0.03em]"
 
-/** Section H2; plain-text titles reveal word by word as they scroll in. */
-function SectionTitle({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"h2">) {
-  if (typeof children === "string") {
-    return (
-      <SplitText
-        as="h2"
-        text={children}
-        className={cn(sectionTitleClass, className)}
-      />
-    )
-  }
-  return (
-    <h2 className={cn(sectionTitleClass, className)} {...props}>
-      {children}
-    </h2>
-  )
+function SectionTitle({ className, ...props }: React.ComponentProps<"h2">) {
+  return <h2 className={cn(sectionTitleClass, className)} {...props} />
 }
 
 /** Eyebrow + H2 on the left, optional "see all" link on the right. */
@@ -139,7 +119,6 @@ function PageIntro({
       <SplitText
         as="h1"
         text={title}
-        trigger="mount"
         delay={80}
         className={cn(
           "text-[clamp(44px,6vw,80px)] leading-[1.02] font-bold tracking-[-0.035em]",
@@ -180,13 +159,10 @@ function CtaBand({
         className="relative flex flex-wrap items-end justify-between gap-8 overflow-hidden rounded-[32px] bg-primary p-[clamp(40px,6vw,80px)] text-primary-foreground"
       >
         <GodRays variant="band" />
-        <LightMotes palette="white" count={30} />
         <div className="relative z-2 flex max-w-[660px] flex-col gap-4">
-          <SplitText
-            as="h2"
-            text={title}
-            className="max-w-[12em] text-[clamp(36px,4.6vw,60px)] leading-[1.02] font-bold tracking-[-0.035em]"
-          />
+          <h2 className="max-w-[12em] text-[clamp(36px,4.6vw,60px)] leading-[1.02] font-bold tracking-[-0.035em]">
+            {title}
+          </h2>
           {body && (
             <p className="text-lg leading-[1.55] text-on-primary-muted">
               {body}
@@ -194,16 +170,14 @@ function CtaBand({
           )}
         </div>
         <div className="relative z-2 flex flex-col items-start gap-3.5">
-          <Magnetic>
-            <Button
-              nativeButton={false}
-              variant="inverse"
-              size="pill-lg"
-              render={<Link href="/contact" />}
-            >
-              {button}
-            </Button>
-          </Magnetic>
+          <Button
+            nativeButton={false}
+            variant="inverse"
+            size="pill-lg"
+            render={<Link href="/contact" />}
+          >
+            {button}
+          </Button>
           {aside}
         </div>
       </div>

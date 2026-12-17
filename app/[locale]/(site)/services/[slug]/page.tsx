@@ -121,7 +121,6 @@ export default async function ServicePage({
           <SplitText
             as="h1"
             text={content.title}
-            trigger="mount"
             delay={80}
             className="text-[clamp(40px,5vw,68px)] leading-[1.03] font-bold tracking-[-0.035em]"
           />

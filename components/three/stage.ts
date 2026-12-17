@@ -4,6 +4,7 @@ import * as THREE from "three"
 export type Frame = {
   /** Seconds since the last frame, capped so a stall never causes a jump */
   dt: number
+  /** Runs only while the object idles or is hovered; drives the swaying */
   time: number
   /**
    * 0 as the object enters at the bottom, 1 once it has left at the top.
@@ -17,7 +18,7 @@ export type Frame = {
   halfHeight: number
   /** Turn from dragging, in radians; eases back to a full turn */
   spin: number
-  /** Mouse position across the window, -1 to 1, smoothed */
+  /** Mouse position across the window, -1 to 1, smoothed; 0 when at rest */
   lean: { x: number; y: number }
 }
 
@@ -25,6 +26,11 @@ export type SceneObject = {
   root: THREE.Object3D
   /** Camera distance: larger makes the object smaller */
   distance: number
+  /**
+   * How much it moves on its own, 0 to 1. By default it rests, so it never
+   * competes with the text next to it, and wakes up under the mouse.
+   */
+  idle?: number
   /** Resolves once textures are in */
   ready: Promise<unknown>
   update: (frame: Frame) => void
@@ -42,6 +48,10 @@ type View = {
   ready: boolean
   width: number
   height: number
+  time: number
+  /** 0 at rest, 1 fully awake; eases between the two */
+  energy: number
+  hovered: boolean
   spin: number
   velocity: number
   drag: { id: number; x: number } | null
@@ -109,7 +119,6 @@ class Stage {
   private lean = { x: 0, y: 0 }
   private raf = 0
   private last = 0
-  private time = 0
 
   constructor() {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
@@ -175,6 +184,9 @@ class Stage {
       ready: false,
       width: 0,
       height: 0,
+      time: 0,
+      energy: object.idle ?? 0,
+      hovered: false,
       spin: 0,
       velocity: 0,
       drag: null,
@@ -205,6 +217,14 @@ class Stage {
     const up = () => {
       view.drag = null
     }
+    const enter = (e: PointerEvent) => {
+      view.hovered = e.pointerType === "mouse"
+    }
+    const leave = () => {
+      view.hovered = false
+    }
+    handle?.addEventListener("pointerenter", enter)
+    handle?.addEventListener("pointerleave", leave)
     handle?.addEventListener("pointerdown", down)
     handle?.addEventListener("pointermove", move)
     handle?.addEventListener("pointerup", up)
@@ -233,6 +253,8 @@ class Stage {
       this.views.delete(view)
       resize.disconnect()
       visibility.disconnect()
+      handle?.removeEventListener("pointerenter", enter)
+      handle?.removeEventListener("pointerleave", leave)
       handle?.removeEventListener("pointerdown", down)
       handle?.removeEventListener("pointermove", move)
       handle?.removeEventListener("pointerup", up)
@@ -285,6 +307,9 @@ class Stage {
         view.spin += (front - view.spin) * (1 - Math.exp(-2.2 * dt))
       }
     }
+    const energy = view.hovered || view.drag ? 1 : (object.idle ?? 0)
+    view.energy += (energy - view.energy) * (1 - Math.exp(-3 * dt))
+    view.time += dt * view.energy
     const rect = canvas.getBoundingClientRect()
     const screen = window.innerHeight
     const pinned = view.track?.getBoundingClientRect()
@@ -292,7 +317,7 @@ class Stage {
       Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * object.distance
     object.update({
       dt,
-      time: this.time,
+      time: view.time,
       progress: THREE.MathUtils.clamp(
         pinned
           ? -pinned.top / Math.max(1, pinned.height - screen)
@@ -304,7 +329,7 @@ class Stage {
       halfHeight,
       halfWidth: halfHeight * camera.aspect,
       spin: view.spin,
-      lean: this.lean,
+      lean: { x: this.lean.x * view.energy, y: this.lean.y * view.energy },
     })
     const { renderer } = this
     renderer.setViewport(0, 0, width, height)
@@ -341,7 +366,6 @@ class Stage {
   private tick = (now: number) => {
     const dt = Math.min((now - this.last) / 1000, 0.05)
     this.last = now
-    this.time += dt
     const follow = 1 - Math.exp(-5 * dt)
     this.lean.x += (this.pointer.x - this.lean.x) * follow
     this.lean.y += (this.pointer.y - this.lean.y) * follow

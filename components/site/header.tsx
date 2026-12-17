@@ -4,7 +4,6 @@ import { getTranslations } from "next-intl/server"
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 
-import { Magnetic } from "./magnetic"
 import { LocaleSwitcher } from "./locale-switcher"
 import { MainNav } from "./main-nav"
 import { MobileNav } from "./mobile-nav"
@@ -34,15 +33,13 @@ async function Header() {
         <MainNav className="hidden lg:flex" />
         <div className="hidden items-center gap-4 lg:flex">
           <LocaleSwitcher />
-          <Magnetic>
-            <Button
-              nativeButton={false}
-              size="pill"
-              render={<Link href="/contact" />}
-            >
-              {t("bookCall")}
-            </Button>
-          </Magnetic>
+          <Button
+            nativeButton={false}
+            size="pill"
+            render={<Link href="/contact" />}
+          >
+            {t("bookCall")}
+          </Button>
         </div>
         <MobileNav className="lg:hidden" />
       </div>

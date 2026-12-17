@@ -8,7 +8,6 @@ import { CaseStudyScreens } from "@/components/site/case-study-screens"
 import { Header } from "@/components/site/header"
 import { breadcrumbs, JsonLd } from "@/components/site/json-ld"
 import { GodRays } from "@/components/site/light"
-import { LightMotes } from "@/components/site/light-motes"
 import { Object3D } from "@/components/site/object-3d"
 import { ObjectStill } from "@/components/site/object-still"
 import {
@@ -95,7 +94,6 @@ export default async function CaseStudyPage({
       <Header />
       <div className="relative isolate overflow-hidden border-b bg-card text-on-dark">
         <GodRays variant="band" className="-z-1" />
-        <LightMotes palette="white" count={34} className="-z-1" />
         <section className={cn(container, "flex flex-col gap-7 pt-[72px]")}>
           <Link
             href="/work"
@@ -109,7 +107,6 @@ export default async function CaseStudyPage({
           <SplitText
             as="h1"
             text={study.title[locale]}
-            trigger="mount"
             delay={80}
             className="max-w-[12em] text-[clamp(44px,6vw,84px)] leading-none font-bold tracking-[-0.035em]"
           />

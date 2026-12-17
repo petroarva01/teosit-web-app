@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 type Step = { label: string; title: string; body: string }
 
 /**
- * "How we work": the section pins for two and a half screens while a phone
+ * "How we work": the section pins for almost two screens while a phone
  * comes together, one layer per step. With reduced motion it is a plain
  * list next to a picture.
  */
@@ -37,7 +37,7 @@ function ProcessSteps({
       ref={ref}
       id="process"
       data-track
-      className="relative mt-[120px] motion-safe:h-[350svh]"
+      className="relative mt-[120px] motion-safe:h-[280svh]"
     >
       <div className="top-0 motion-safe:sticky motion-safe:h-svh motion-safe:overflow-hidden">
         <div

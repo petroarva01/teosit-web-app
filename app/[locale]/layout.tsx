@@ -104,7 +104,7 @@ export default async function LocaleLayout({
             <PointerEffects />
             {/* Specks of light behind every page */}
             <div aria-hidden="true" className="fixed inset-0 -z-10">
-              <LightMotes count={46} />
+              <LightMotes count={18} />
             </div>
             {/* Page content cross-fades on navigation; the footer stays put */}
             <ViewTransition default="page">{children}</ViewTransition>

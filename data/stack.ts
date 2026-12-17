@@ -1,4 +1,4 @@
-/** "Our stack" marquee on Home, grouped so related tools sit next to each other. */
+/** "Our stack" list on Home, grouped so related tools sit next to each other. */
 export const stack = [
   // Mobile
   "React Native",

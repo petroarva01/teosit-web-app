@@ -168,45 +168,8 @@
     transparent 85%
   );
   clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-  animation: ray-breathe var(--ray-duration, 9s) ease-in-out
-    var(--ray-delay, 0s) infinite alternate;
-}
-
-@keyframes ray-breathe {
-  from {
-    opacity: 0.45;
-    transform: rotate(var(--ray-angle)) scaleX(0.85);
-  }
-  to {
-    opacity: 1;
-    transform: rotate(calc(var(--ray-angle) + 2deg)) scaleX(1.1);
-  }
-}
-
-@keyframes halo-pulse {
-  0%,
-  100% {
-    opacity: 0.55;
-    transform: translate(-50%, -50%) scale(0.94);
-  }
-  50% {
-    opacity: 0.9;
-    transform: translate(-50%, -50%) scale(1.05);
-  }
-}
-
-.halo {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(
-    closest-side,
-    rgb(var(--light-pink) / 0.55),
-    rgb(var(--light-violet) / 0.28) 45%,
-    rgb(var(--light-blue) / 0.12) 70%,
-    transparent
-  );
-  filter: blur(30px);
-  animation: halo-pulse 7s ease-in-out infinite;
+  opacity: 0.75;
+  transform: rotate(var(--ray-angle));
 }
 
 /* The intro logo draws itself */
@@ -245,18 +208,6 @@
   opacity: 1;
 }
 
-/* 3D tilt toward the cursor: --rx/--ry are set by PointerEffects */
-[data-tilt] {
-  transform: perspective(1000px) rotateX(var(--rx, 0deg))
-    rotateY(var(--ry, 0deg));
-  transition: transform 0.5s var(--ease-out-soft);
-  will-change: transform;
-}
-
-[data-tilt][data-pointer] {
-  transition-duration: 0.12s;
-}
-
 /* ───────────────────────── Split text (word reveal) ───────────────────── */
 
 .split-mask {
@@ -270,20 +221,7 @@
 
 .split-word {
   display: inline-block;
-  transform: translateY(110%);
-  transition: transform 1s var(--ease-out-soft)
-    calc(var(--d, 0ms) + var(--i, 0) * 45ms);
-}
-
-[data-shown] .split-word {
-  transform: none;
-}
-
-/* Above-the-fold headings animate in pure CSS, before React hydrates */
-[data-split="mount"] .split-word {
-  transform: none;
-  transition: none;
-  animation: word-rise 1s var(--ease-out-soft)
+  animation: word-rise 0.8s var(--ease-out-soft)
     calc(var(--d, 0ms) + var(--i, 0) * 45ms) both;
 }
 
@@ -295,16 +233,6 @@
   to {
     transform: none;
   }
-}
-
-/* ───────────────────────── Outline marquee ───────────────────────────── */
-
-/* The fill (page color) is painted over the inner half of a 3px stroke: a
-   clean 1.5px outline that hides the variable font's overlapping contours */
-.text-outline {
-  color: var(--background);
-  -webkit-text-stroke: 3px var(--foreground);
-  paint-order: stroke fill;
 }
 
 /* ───────────────────────── Intro (first visit per session) ───────────── */
@@ -430,18 +358,8 @@ html[data-intro] .intro {
 /* ───────────────────────── Reduced motion ────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .god-ray,
-  .halo,
-  .split-word,
-  [data-split="mount"] .split-word {
-    animation: none !important;
-    transition: none !important;
-  }
   .split-word {
-    transform: none !important;
-  }
-  [data-tilt] {
-    transform: none !important;
+    animation: none !important;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),

@@ -4,12 +4,8 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-const palettes = {
-  // Logo gradient, for light backgrounds
-  logo: ["96,165,250", "168,85,247", "240,171,252"],
-  // Near-white with a hint of pink, for purple and dark backgrounds
-  white: ["255,255,255", "255,240,251", "240,171,252"],
-}
+// Logo gradient
+const colors = ["96,165,250", "168,85,247", "240,171,252"]
 
 type Mote = {
   x: number
@@ -28,11 +24,9 @@ type Mote = {
  */
 function LightMotes({
   count = 40,
-  palette = "logo",
   className,
 }: {
   count?: number
-  palette?: keyof typeof palettes
   className?: string
 }) {
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
@@ -43,7 +37,6 @@ function LightMotes({
     if (!canvas || !ctx) return
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
-    const colors = palettes[palette]
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     // Fewer motes on small screens
     const total = window.innerWidth < 768 ? Math.round(count * 0.5) : count
@@ -55,11 +48,11 @@ function LightMotes({
       x: Math.random() * width,
       y: anywhere ? Math.random() * height : height + 10,
       r: 0.8 + Math.random() * 2.2,
-      speed: 0.15 + Math.random() * 0.45,
+      speed: 0.05 + Math.random() * 0.12,
       drift: 0.3 + Math.random() * 0.8,
       phase: Math.random() * Math.PI * 2,
       color: colors[Math.floor(Math.random() * colors.length)],
-      alpha: 0.35 + Math.random() * 0.55,
+      alpha: 0.2 + Math.random() * 0.3,
     })
 
     const resize = () => {
@@ -82,11 +75,10 @@ function LightMotes({
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i]
         m.y -= m.speed
-        const x = m.x + Math.sin(t * 0.01 * m.drift + m.phase) * 14
-        // Fade in from the bottom, out toward the top, and twinkle
+        const x = m.x + Math.sin(t * 0.003 * m.drift + m.phase) * 14
+        // Fade in from the bottom and out toward the top
         const life = Math.min(1, (height - m.y) / 80, m.y / (height * 0.5))
-        const twinkle = 0.75 + Math.sin(t * 0.04 + m.phase) * 0.25
-        const a = Math.max(0, m.alpha * life * twinkle)
+        const a = Math.max(0, m.alpha * life)
         const glow = ctx.createRadialGradient(x, m.y, 0, x, m.y, m.r * 4)
         glow.addColorStop(0, `rgba(${m.color},${a})`)
         glow.addColorStop(0.35, `rgba(${m.color},${a * 0.35})`)
@@ -127,7 +119,7 @@ function LightMotes({
       io.disconnect()
       document.removeEventListener("visibilitychange", onVisibility)
     }
-  }, [count, palette])
+  }, [count])
 
   return (
     <canvas

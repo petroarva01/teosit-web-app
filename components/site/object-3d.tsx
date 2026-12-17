@@ -131,7 +131,6 @@ function Object3D({
       <div
         ref={handleRef}
         aria-hidden="true"
-        data-cursor={live ? "drag" : undefined}
         className={cn(
           "absolute inset-y-0 left-1/2 w-full max-w-[380px] -translate-x-1/2 touch-pan-y",
           live ? "cursor-grab active:cursor-grabbing" : "pointer-events-none",

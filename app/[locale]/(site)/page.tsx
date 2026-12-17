@@ -7,8 +7,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server"
 import petroPhoto from "@/assets/petro.jpg"
 import { ContactForm } from "@/components/site/contact-form"
 import { GodRays } from "@/components/site/light"
-import { Magnetic } from "@/components/site/magnetic"
-import { Parallax, Reveal, VelocityMarquee } from "@/components/site/motion"
+import { Reveal } from "@/components/site/motion"
 import { Object3D } from "@/components/site/object-3d"
 import { ObjectStill } from "@/components/site/object-still"
 import { PhoneStill } from "@/components/site/phone-still"
@@ -96,9 +95,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* Hero. Small screens: a plain column. Large screens: the headline's
           three parts sit around the phone */}
       <section className="relative isolate overflow-clip">
-        <Parallax speed={-160} className="absolute inset-0 -top-24 -z-1">
-          <GodRays />
-        </Parallax>
+        <GodRays className="-z-1" />
         <div className="mx-auto flex w-full max-w-[1480px] flex-col px-4 pt-12 pb-14 sm:px-8 lg:relative lg:h-[clamp(620px,calc(100svh-86px),920px)] lg:p-0">
           <h1 className="text-[clamp(48px,14vw,104px)] leading-[0.95] font-bold tracking-[-0.035em] lg:contents">
             <span className="block animate-rise motion-reduce:animate-none lg:absolute lg:inset-x-0 lg:top-[3%] lg:text-center lg:text-[min(17vw,29svh,270px)] lg:leading-[0.86]">
@@ -116,16 +113,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <p className="text-lg leading-[1.5] text-foreground-soft">
               {t("hero.lead")}
             </p>
-            <Magnetic>
-              <Button
-                nativeButton={false}
-                size="pill-lg"
-                className="shadow-[0_10px_40px_-8px_rgb(168_85_247/0.65)]"
-                render={<Link href="/contact" data-cta="hero" />}
-              >
-                {t("hero.primary")}
-              </Button>
-            </Magnetic>
+            <Button
+              nativeButton={false}
+              size="pill-lg"
+              className="shadow-[0_10px_40px_-8px_rgb(168_85_247/0.65)]"
+              render={<Link href="/contact" data-cta="hero" />}
+            >
+              {t("hero.primary")}
+            </Button>
           </div>
 
           <Object3D
@@ -176,22 +171,18 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* Stack marquee: speeds up and reverses with the scroll */}
-      <section
-        aria-label={t("stack.ariaLabel")}
-        className="overflow-hidden border-b py-6 font-mono text-sm text-muted-foreground"
-      >
-        <VelocityMarquee
-          speed={25 / stack.length}
-          className="gap-9 pr-9 whitespace-nowrap"
+      {/* Stack */}
+      <section aria-label={t("stack.ariaLabel")} className="border-b">
+        <ul
+          className={cn(
+            container,
+            "flex flex-wrap gap-x-8 gap-y-3 py-6 font-mono text-sm text-muted-foreground"
+          )}
         >
           {stack.map((item) => (
-            <span key={item} className="flex items-center gap-9">
-              {item}
-              <TriangleIcon filled className="h-2 w-2.5 opacity-60" />
-            </span>
+            <li key={item}>{item}</li>
           ))}
-        </VelocityMarquee>
+        </ul>
       </section>
 
       {/* 01 — Results */}
@@ -271,15 +262,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       >
         <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-2">
           <div className="overflow-hidden rounded-[28px]">
-            <Parallax speed={-60} scale={[1.18, 1.06]}>
-              <Image
-                src={petroPhoto}
-                alt={t("founder.photoAlt")}
-                sizes="(min-width: 1024px) 560px, 100vw"
-                placeholder="blur"
-                className="aspect-square w-full object-cover object-[center_30%]"
-              />
-            </Parallax>
+            <Image
+              src={petroPhoto}
+              alt={t("founder.photoAlt")}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              placeholder="blur"
+              className="aspect-square w-full object-cover object-[center_30%]"
+            />
           </div>
           <div className="flex flex-col gap-6">
             <Eyebrow>{t("founder.eyebrow")}</Eyebrow>
@@ -319,24 +308,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           ))}
         </div>
       </Reveal>
-
-      {/* Big outline marquee leading into the contact form */}
-      <section aria-label={t("marquee")} className="overflow-hidden pt-[120px]">
-        <VelocityMarquee speed={3} className="gap-10 pr-10">
-          {[0, 1].map((n) => (
-            <span
-              key={n}
-              aria-hidden={n === 1 || undefined}
-              className="flex items-center gap-10 font-heading text-[clamp(56px,10vw,150px)] leading-none font-bold tracking-[-0.04em] whitespace-nowrap"
-            >
-              <span className="text-outline">{t("marquee")}</span>
-              <TriangleIcon filled className="h-[0.4em] w-[0.47em]" />
-              <span className="text-brand">{t("marquee")}</span>
-              <TriangleIcon filled className="h-[0.4em] w-[0.47em]" />
-            </span>
-          ))}
-        </VelocityMarquee>
-      </section>
 
       {/* 05 — Contact */}
       <section

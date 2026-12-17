@@ -75,6 +75,7 @@ export function createHero(
   return {
     root,
     distance: 10.2,
+    idle: 0.4,
     ready,
     update({ dt, time, exit, halfWidth, halfHeight, spin, lean }) {
       play?.(dt)
