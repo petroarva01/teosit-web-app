@@ -8,7 +8,7 @@ const rgb: Record<Rgb, string> = {
   blue: "var(--light-blue)",
   violet: "var(--light-violet)",
   pink: "var(--light-pink)",
-  white: "255 255 255",
+  white: "var(--ray-white)",
 }
 
 type Ray = {

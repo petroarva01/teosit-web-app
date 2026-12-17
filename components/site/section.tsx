@@ -155,7 +155,14 @@ function CtaBand({
     >
       <div
         data-spotlight
-        style={{ "--spotlight-color": "255 255 255" } as React.CSSProperties}
+        style={
+          {
+            // Purple in both themes, so its light stays white
+            "--spotlight-color": "255 255 255",
+            "--ray-white": "255 255 255",
+            "--ray-blend": "screen",
+          } as React.CSSProperties
+        }
         className="relative flex flex-wrap items-end justify-between gap-8 overflow-hidden rounded-[32px] bg-primary p-[clamp(40px,6vw,80px)] text-primary-foreground"
       >
         <GodRays variant="band" />

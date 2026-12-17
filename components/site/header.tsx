@@ -1,12 +1,13 @@
-import Image from "next/image"
 import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import { Link } from "@/i18n/navigation"
 
 import { LocaleSwitcher } from "./locale-switcher"
+import { Logo } from "./logo"
 import { MainNav } from "./main-nav"
 import { MobileNav } from "./mobile-nav"
+import { ThemeToggle } from "./theme-toggle"
 
 /** Sticky header on every page. */
 async function Header() {
@@ -20,19 +21,12 @@ async function Header() {
           aria-label={t("homeLabel")}
           className="flex items-center"
         >
-          <Image
-            src="/images/logo-dark.svg"
-            alt="TEOS IT"
-            width={856}
-            height={191}
-            preload
-            unoptimized
-            className="h-[30px] w-auto"
-          />
+          <Logo eager />
         </Link>
         <MainNav className="hidden lg:flex" />
         <div className="hidden items-center gap-4 lg:flex">
           <LocaleSwitcher />
+          <ThemeToggle />
           <Button
             nativeButton={false}
             size="pill"

@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils"
 
 import { LocaleSwitcher } from "./locale-switcher"
 import { isActive, navItems } from "./nav-items"
+import { ThemeToggle } from "./theme-toggle"
 
 function MobileNav({ className }: { className?: string }) {
   const t = useTranslations("Header")
@@ -59,7 +60,10 @@ function MobileNav({ className }: { className?: string }) {
           ))}
         </nav>
         <div className="mt-auto flex flex-col items-start gap-6">
-          <LocaleSwitcher />
+          <div className="flex items-center gap-4">
+            <LocaleSwitcher />
+            <ThemeToggle />
+          </div>
           <Button
             nativeButton={false}
             size="pill"

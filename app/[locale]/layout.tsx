@@ -17,6 +17,7 @@ import { PointerEffects } from "@/components/site/pointer-effects"
 import { SmoothScroll } from "@/components/site/smooth-scroll"
 import { routing } from "@/i18n/routing"
 import { consentScript } from "@/lib/consent-script"
+import { themeScript } from "@/lib/theme-script"
 import { cn } from "@/lib/utils"
 
 // `subsets` only picks what gets preloaded; latin-ext (č, ć, š, ž, đ) is
@@ -82,7 +83,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      // The consent script below sets data-consent before React hydrates
+      // The scripts below set data attributes before React hydrates
       suppressHydrationWarning
       className={cn(
         "antialiased",
@@ -92,6 +93,7 @@ export default async function LocaleLayout({
       )}
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: consentScript }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
@@ -104,7 +106,7 @@ export default async function LocaleLayout({
             <PointerEffects />
             {/* Specks of light behind every page */}
             <div aria-hidden="true" className="fixed inset-0 -z-10">
-              <LightMotes count={18} />
+              <LightMotes count={32} />
             </div>
             {/* Page content cross-fades on navigation; the footer stays put */}
             <ViewTransition default="page">{children}</ViewTransition>

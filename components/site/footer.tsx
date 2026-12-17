@@ -1,7 +1,7 @@
-import Image from "next/image"
 import { getLocale, getTranslations } from "next-intl/server"
 
 import { CookieSettingsButton } from "@/components/site/consent"
+import { Logo } from "@/components/site/logo"
 import { Button } from "@/components/ui/button"
 import { serviceHref } from "@/data/service-slugs"
 import { servicesIn } from "@/data/services"
@@ -63,14 +63,7 @@ async function Footer() {
       <div className="mx-auto flex max-w-[1240px] flex-col gap-14 px-4 pt-[72px] pb-9 sm:px-8">
         <div className="flex flex-wrap justify-between gap-12">
           <div className="flex max-w-[340px] flex-[1_1_260px] flex-col items-start gap-5">
-            <Image
-              src="/images/logo-dark.svg"
-              alt="TEOS IT"
-              width={856}
-              height={191}
-              unoptimized
-              className="h-[30px] w-auto"
-            />
+            <Logo />
             <p className="text-[15px] leading-[1.55] text-on-dark-subtle">
               {t("tagline")}
             </p>

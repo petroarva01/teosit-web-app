@@ -49,7 +49,8 @@ function ProcessSteps({
           <div className="relative z-1 lg:max-w-[50%]">{heading}</div>
           <Object3D
             object="layers"
-            className="min-h-[260px] flex-1 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%]"
+            // On the light theme the see-through layers need a dark backdrop
+            className="min-h-[260px] flex-1 lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] light:rounded-[28px] light:bg-[radial-gradient(120%_90%_at_50%_20%,#33246f,#130d2b)] light:lg:top-28 light:lg:right-8 light:lg:bottom-12 light:lg:w-[50%]"
             handleClassName="max-w-[460px]"
           >
             <ObjectStill name="layers" />
@@ -64,7 +65,9 @@ function ProcessSteps({
                   className={cn(
                     // Small screens: one step at a time, in the same place
                     "relative flex flex-col gap-1.5 pl-6 transition-opacity duration-500 motion-reduce:opacity-100! max-lg:motion-safe:[grid-area:1/1] lg:gap-2 lg:py-4",
-                    current ? "opacity-100" : "opacity-0 lg:opacity-60"
+                    current
+                      ? "opacity-100"
+                      : "opacity-0 lg:opacity-60 light:lg:opacity-80"
                   )}
                 >
                   <span

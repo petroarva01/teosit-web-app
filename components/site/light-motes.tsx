@@ -4,8 +4,11 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-// Logo gradient
-const colors = ["96,165,250", "168,85,247", "240,171,252"]
+// Logo gradient, deeper on the light theme so the specks stay visible
+const palettes = {
+  dark: ["96,165,250", "168,85,247", "240,171,252"],
+  light: ["59,130,246", "124,58,237", "192,38,211"],
+}
 
 type Mote = {
   x: number
@@ -14,7 +17,8 @@ type Mote = {
   speed: number
   drift: number
   phase: number
-  color: string
+  /** Index into the theme's palette */
+  color: number
   alpha: number
 }
 
@@ -51,8 +55,8 @@ function LightMotes({
       speed: 0.05 + Math.random() * 0.12,
       drift: 0.3 + Math.random() * 0.8,
       phase: Math.random() * Math.PI * 2,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      alpha: 0.2 + Math.random() * 0.3,
+      color: Math.floor(Math.random() * palettes.dark.length),
+      alpha: 0.55 + Math.random() * 0.45,
     })
 
     const resize = () => {
@@ -72,17 +76,22 @@ function LightMotes({
     const draw = () => {
       t += 1
       ctx.clearRect(0, 0, width, height)
+      const light = document.documentElement.dataset.theme === "light"
+      const colors = palettes[light ? "light" : "dark"]
       for (let i = 0; i < motes.length; i++) {
         const m = motes[i]
         m.y -= m.speed
         const x = m.x + Math.sin(t * 0.003 * m.drift + m.phase) * 14
         // Fade in from the bottom and out toward the top
         const life = Math.min(1, (height - m.y) / 80, m.y / (height * 0.5))
-        const a = Math.max(0, m.alpha * life)
+        // Dark specks on a light page stand out more than light on dark
+        const a = Math.max(0, m.alpha * life * (light ? 0.6 : 1))
         const glow = ctx.createRadialGradient(x, m.y, 0, x, m.y, m.r * 4)
-        glow.addColorStop(0, `rgba(${m.color},${a})`)
-        glow.addColorStop(0.35, `rgba(${m.color},${a * 0.35})`)
-        glow.addColorStop(1, `rgba(${m.color},0)`)
+        glow.addColorStop(0, `rgba(${colors[m.color]},${a})`)
+        // A crisp core, so it reads as a point of light and not a smudge
+        glow.addColorStop(0.22, `rgba(${colors[m.color]},${a * 0.85})`)
+        glow.addColorStop(0.4, `rgba(${colors[m.color]},${a * 0.28})`)
+        glow.addColorStop(1, `rgba(${colors[m.color]},0)`)
         ctx.fillStyle = glow
         ctx.beginPath()
         ctx.arc(x, m.y, m.r * 4, 0, Math.PI * 2)

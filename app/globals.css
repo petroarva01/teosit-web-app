@@ -4,6 +4,7 @@
 @import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant light (&:is([data-theme="light"] *));
 
 @theme inline {
   --font-heading:
@@ -12,13 +13,12 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-system: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --color-primary-hover: var(--primary-hover);
-  --color-on-dark: #fff0fb;
-  --color-on-dark-muted: #d9d6ec;
-  --color-on-dark-subtle: #b9b5d3;
-  --color-on-dark-label: #8e8ab0;
-  --color-dark-raised: #1c1731;
-  --color-on-dark-accent: #c9b6ff;
-  --color-foreground-soft: #d3cee3;
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-on-dark-subtle: var(--on-dark-subtle);
+  --color-on-dark-label: var(--on-dark-label);
+  --color-on-dark-accent: var(--on-dark-accent);
+  --color-foreground-soft: var(--foreground-soft);
   --color-highlight: var(--highlight);
   --color-on-primary-muted: #ede6ff;
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -62,8 +62,10 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Dark only: near-black with a violet tint. `primary` fills buttons,
-   `highlight` is its lighter twin for text and icons on dark (WCAG AA) */
+/* Dark theme: near-black with a violet tint. Also the fallback without
+   JavaScript. `primary` fills buttons, `highlight` is its twin for text and
+   icons (WCAG AA). `on-dark*` is text on raised surfaces: footer, case
+   study header, featured cards */
 :root {
   color-scheme: dark;
   --background: #0a0813;
@@ -100,6 +102,52 @@
   --sidebar-accent-foreground: #dccfff;
   --sidebar-border: #272239;
   --sidebar-ring: #6d3fe0;
+  --on-dark: #fff0fb;
+  --on-dark-muted: #d9d6ec;
+  --on-dark-subtle: #b9b5d3;
+  --on-dark-label: #8e8ab0;
+  --on-dark-accent: #c9b6ff;
+  --foreground-soft: #d3cee3;
+  --brand-from: #8fc1ff;
+  --brand-via: #b98aff;
+  --brand-to: #f0abfc;
+  --ray-blend: screen;
+  --ray-white: 255 255 255;
+}
+
+/* Light theme: set by lib/theme-script.ts before the first paint */
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f6f5fa;
+  --foreground: #1b1936;
+  --card: #ffffff;
+  --card-foreground: #1b1936;
+  --popover: #ffffff;
+  --popover-foreground: #1b1936;
+  --primary-hover: #5a2fc7;
+  --highlight: #6535d8;
+  --secondary: #eee8fd;
+  --secondary-foreground: #1b1936;
+  --muted: #eceaf5;
+  --muted-foreground: #55526e;
+  --accent: #eee8fd;
+  --accent-foreground: #4c22b8;
+  --destructive: #b3261e;
+  --border: #e0ddec;
+  --input: #c9c5dc;
+  --ring: #6d3fe0;
+  --on-dark: #1b1936;
+  --on-dark-muted: #45415f;
+  --on-dark-subtle: #55526e;
+  --on-dark-label: #67637f;
+  --on-dark-accent: #6535d8;
+  --foreground-soft: #3d3a55;
+  --brand-from: #2f74e8;
+  --brand-via: #7c3aed;
+  --brand-to: #c026d3;
+  --intro-background: #f6f5fa;
+  --ray-blend: multiply;
+  --ray-white: 168 85 247;
 }
 
 /* Starts at 0.01, not 0: Chrome skips fully transparent paints when it
@@ -152,7 +200,7 @@
 /* Blurred as a group, after each beam's clip-path, so the edges stay soft */
 .god-rays {
   filter: blur(14px);
-  mix-blend-mode: screen;
+  mix-blend-mode: var(--ray-blend);
 }
 
 /* One beam of light falling from the top; rotated and sized inline */
@@ -247,7 +295,7 @@ html[data-intro] .intro {
   z-index: 100;
   display: grid;
   place-items: center;
-  background: #050409;
+  background: var(--intro-background, #050409);
   pointer-events: none;
   animation: intro-lift 0.9s cubic-bezier(0.7, 0, 0.2, 1) 1.5s both;
 }
@@ -307,9 +355,14 @@ html[data-intro] .intro {
 
 /* ───────────────────────── Brand gradient ────────────────────────────── */
 
-/* Logo gradient: blue → violet → pink, lightened for text on dark */
+/* Logo gradient: blue → violet → pink, adjusted to the theme for contrast */
 @utility text-brand {
-  background: linear-gradient(90deg, #8fc1ff, #b98aff 50%, #f0abfc);
+  background: linear-gradient(
+    90deg,
+    var(--brand-from),
+    var(--brand-via) 50%,
+    var(--brand-to)
+  );
   background-clip: text;
   color: transparent;
 }
